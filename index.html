@@ -231,6 +231,7 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .jm .kk:after{content:"";height:1px;width:48px;background:rgba(169,133,54,.6)}
 .jmt{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.1em;margin:0 0 .6em}
 .jm .jn-more{margin-top:1.4em}
+.jm .th{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px;border:1px solid rgba(169,133,54,.4)}
 </style>
 </head>
 <body class="ng">
@@ -278,9 +279,9 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <p class="rv"><span class="zh">每盒 4g，約 15–20 支，長 10.5 cm，單支燃燒約 10–15 分鐘。先選此刻的心願，或直接點選系列展開，再點選品項看詳細介紹。</span><span class="en">4g per box, about 15–20 sticks, 10.5 cm, 10–15 minutes each. Pick a wish first, or open a series, then tap an incense for details.</span></p>
 <div class="spec rv"><div><b>10.5</b><span>CM</span></div><div><b>4</b><span>G / BOX</span></div><div><b>10–15</b><span>MIN / STICK</span></div></div>
 <div class="nf rv"><div class="nfh"><span class="zh">此刻，你心中想要的是</span><span class="en">What are you hoping for?</span></div><div class="nfc" id="nfc"></div></div>
-<button class="ser" aria-expanded="false" aria-controls="la"><span><h3 class="g"><span class="zh">研萃系列</span><span class="en">Pure Extract Series</span></h3><small><span class="zh">手工研萃單一香材，還原純粹原始芬芳。</span><span class="en">Hand-extracted single ingredients, restoring pure, original fragrance.</span></small></span><i class="pl"></i></button>
+<button class="ser" aria-expanded="false" aria-controls="la"><span><h3 class="g"><span class="zh">研萃系列</span><span class="en">Essence Lab</span></h3><small><span class="zh">手工研萃單一香材，還原純粹原始芬芳。</span><span class="en">Hand-extracted single ingredients, restoring pure, original fragrance.</span></small></span><i class="pl"></i></button>
 <div class="lst" id="la"><ul id="ua"></ul></div>
-<button class="ser" aria-expanded="false" aria-controls="lb"><span><h3 class="g"><span class="zh">複調系列</span><span class="en">Layered Blends Series</span></h3><small><span class="zh">多種香材、酊劑、精油調和，交織層次香氣。</span><span class="en">A blend of materials, tinctures and essential oils, weaving layered scents.</span></small></span><i class="pl"></i></button>
+<button class="ser" aria-expanded="false" aria-controls="lb"><span><h3 class="g"><span class="zh">複調系列</span><span class="en">Blend Lab</span></h3><small><span class="zh">多種香材、酊劑、精油調和，交織層次香氣。</span><span class="en">A blend of materials, tinctures and essential oils, weaving layered scents.</span></small></span><i class="pl"></i></button>
 <div class="lst" id="lb"><ul id="ub"></ul></div>
 <p class="note"><span class="zh">目前請透過 Instagram 私訊訂購。另有無煙香氛噴霧「金桂微瀾」15ml NT$ 500。</span><span class="en">For now, order by messaging us on Instagram. Also available: Osmanthus smoke-free room spray, 15ml, NT$ 500.</span></p>
 <button class="btn" disabled data-cart-slot><span class="zh">線上訂購即將開放</span><span class="en">Online ordering coming soon</span></button>
@@ -368,7 +369,7 @@ document.getElementById('nfc').addEventListener('click',function(e){var b=e.targ
 
 document.querySelectorAll('.ser').forEach(function(b){b.onclick=function(){var o=b.getAttribute('aria-expanded')!='true';b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',o)}});
 var mo=document.createElement('div');mo.id='mo';document.body.appendChild(mo);var lastF=null;
-function openM(k,i){var d=D[k][i];mo.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+d[0]+' '+d[1]+'">'+(IMG[k]&&IMG[k][i]?'<img class="pi" src="'+IMG[k][i]+'" alt="'+d[0]+' '+d[1]+'">':'')+'<button class="x" aria-label="Close">×</button><div class="mn lat">No.'+('00'+(i+1)).slice(-3)+' · '+t2(k=='a'?'研萃系列':'複調系列',k=='a'?'Pure Extract':'Layered Blends')+'</div><h3 class="mt g">'+t2(d[0],d[1])+'</h3><div class="me lat zh">'+d[1]+'</div><div class="tgm">'+MAP[k][i].map(nd).join('')+'</div><dl><dt>'+t2('氛圍與用途','MOOD & USE')+'</dt><dd>'+t2(M[k][i][0],M[k][i][1])+'</dd><dt>'+t2('核心成分','INGREDIENTS')+'</dt><dd>'+t2(d[2],d[3])+'</dd><dt>'+t2('香氣','SCENT')+'</dt><dd>'+t2(d[4],d[5])+'</dd><dt>'+t2('寓意','MEANING')+'</dt><dd>'+t2(d[6],d[7])+'</dd><dt>'+t2('適合','BEST FOR')+'</dt><dd>'+t2(d[8],d[9])+'</dd></dl><p class="mf">'+t2('每盒 4g，約 15–20 支，長 10.5 cm，單支燃燒約 10–15 分鐘。標準盒 NT$ 400；含壓克力盒與迷你磁吸香插。訂購請透過 Instagram 私訊我們','4g per box, about 15–20 sticks, 10.5 cm, 10–15 minutes each. Standard box NT$ 400; with acrylic box and mini magnetic holder. To order, message us on Instagram')+'</p><p class="mf">'+t2('本產品為香品，非醫療用品，不具醫療效能；香氣感受因人而異。請於通風處使用，並遠離易燃物、孩童與寵物；孕婦或對煙霧敏感者請斟酌使用。','This is an incense product, not a medical product, and makes no medical claims; scent experiences vary by person. Use in a ventilated space, away from flammables, children and pets; use with care if pregnant or sensitive to smoke.')+'</p></div>';
+function openM(k,i){var d=D[k][i];mo.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+d[0]+' '+d[1]+'">'+(IMG[k]&&IMG[k][i]?'<img class="pi" src="'+IMG[k][i]+'" alt="'+d[0]+' '+d[1]+'">':'')+'<button class="x" aria-label="Close">×</button><div class="mn lat">No.'+('00'+(i+1)).slice(-3)+' · '+t2(k=='a'?'研萃系列':'複調系列',k=='a'?'Essence Lab':'Blend Lab')+'</div><h3 class="mt g">'+t2(d[0],d[1])+'</h3><div class="me lat zh">'+d[1]+'</div><div class="tgm">'+MAP[k][i].map(nd).join('')+'</div><dl><dt>'+t2('氛圍與用途','MOOD & USE')+'</dt><dd>'+t2(M[k][i][0],M[k][i][1])+'</dd><dt>'+t2('核心成分','INGREDIENTS')+'</dt><dd>'+t2(d[2],d[3])+'</dd><dt>'+t2('香氣','SCENT')+'</dt><dd>'+t2(d[4],d[5])+'</dd><dt>'+t2('寓意','MEANING')+'</dt><dd>'+t2(d[6],d[7])+'</dd><dt>'+t2('適合','BEST FOR')+'</dt><dd>'+t2(d[8],d[9])+'</dd></dl><p class="mf">'+t2('每盒 4g，約 15–20 支，長 10.5 cm，單支燃燒約 10–15 分鐘。標準盒 NT$ 400；含壓克力盒與迷你磁吸香插。訂購請透過 Instagram 私訊我們','4g per box, about 15–20 sticks, 10.5 cm, 10–15 minutes each. Standard box NT$ 400; with acrylic box and mini magnetic holder. To order, message us on Instagram')+'</p><p class="mf">'+t2('本產品為香品，非醫療用品，不具醫療效能；香氣感受因人而異。請於通風處使用，並遠離易燃物、孩童與寵物；孕婦或對煙霧敏感者請斟酌使用。','This is an incense product, not a medical product, and makes no medical claims; scent experiences vary by person. Use in a ventilated space, away from flammables, children and pets; use with care if pregnant or sensitive to smoke.')+'</p></div>';
 lastF=document.activeElement;mo.classList.add('open');document.body.style.overflow='hidden';mo.querySelector('.x').focus()}
 function closeM(){mo.classList.remove('open');document.body.style.overflow='';if(lastF)lastF.focus()}
 mo.addEventListener('click',function(e){if(e.target===mo||e.target.closest('.x'))closeM()});
@@ -431,12 +432,24 @@ addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains
 <button class="x" id="jmx" aria-label="Close">×</button>
 <div class="kk"><span class="zh">香事筆記</span><span class="en">JOURNAL</span></div>
 <h3 class="jmt g" id="jmt"><span class="zh">關於線香的小知識</span><span class="en">Notes on incense</span></h3>
-{% if site.posts.size > 0 %}
-{% for post in site.posts limit:3 %}
-<a class="jn" href="{{ post.url | relative_url }}"><span class="jc">{{ post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%Y.%m.%d" }}</small></a>
+<div class="zh">
+{% assign zh_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
+{% if zh_posts.size > 0 %}
+{% for post in zh_posts limit:3 %}
+<a class="jn" href="{{ post.url | relative_url }}">{% if post.image %}<img class="th" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}">{% endif %}<span class="jc">{{ post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%Y.%m.%d" }}</small></a>
 {% endfor %}
 {% endif %}
-<a class="jn-more" href="{{ '/journal/' | relative_url }}"><span class="zh">閱讀更多筆記</span><span class="en">Read more notes</span></a>
+<a class="jn-more" href="{{ '/journal/' | relative_url }}">閱讀更多筆記</a>
+</div>
+<div class="en">
+{% assign en_posts = site.posts | where: "lang", "en" %}
+{% if en_posts.size > 0 %}
+{% for post in en_posts limit:3 %}
+<a class="jn" href="{{ post.url | relative_url }}">{% if post.image %}<img class="th" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}">{% endif %}<span class="jc">{{ post.category_en | default: post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%b %d, %Y" }}</small></a>
+{% endfor %}
+{% endif %}
+<a class="jn-more" href="{{ '/journal/en/' | relative_url }}">Read more notes</a>
+</div>
 </div>
 </div>
 </body>
