@@ -1,1 +1,40 @@
-<p>即將推出</p>
+---
+layout: none
+title: 香事筆記
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香事筆記｜芳巽堂 FangXun Aroma Incense</title>
+<meta name="description" content="芳巽堂的線香知識與選香指南，整理製香、香材與選香的小文章。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://opiloomray-ops.github.io/FangXunAroma/journal/">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#183629;color:#efe6d0;font:17px/1.9 "Noto Serif TC","Songti TC",serif}
+main{max-width:680px;margin:0 auto;padding:12vh 7vw 10vh}
+.back{color:#d6b258;font-size:13px;letter-spacing:.2em;text-decoration:none}
+h1{font-weight:600;font-size:30px;letter-spacing:.08em;color:#d6b258;margin:1.2em 0 .4em}
+p{color:#cfd2bf;margin:0 0 2em}
+ul{list-style:none;padding:0;margin:0}
+li{border-top:1px solid rgba(169,133,54,.35);padding:18px 0}
+li a{color:#efe6d0;font-size:19px;text-decoration:none;letter-spacing:.05em}
+li a:hover{color:#f6e3a1}
+li span{display:block;color:#9db0a3;font-size:13px;letter-spacing:.1em;margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="{{ '/' | relative_url }}">← 芳巽堂</a>
+<h1>香事筆記</h1>
+<p>關於線香的製作、香材與選香，整理成幾篇短文。</p>
+<ul>
+{% for post in site.posts %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span>{% if post.category %}{{ post.category }} · {% endif %}{{ post.date | date: "%Y.%m.%d" }}</span></li>
+{% endfor %}
+</ul>
+</main>
+</body>
+</html>
