@@ -1,3 +1,6 @@
+---
+layout: none
+---
 <!doctype html>
 <html lang="zh-Hant" data-lang="zh">
 <head>
@@ -207,6 +210,27 @@ section:before{content:"";position:absolute;top:0;left:50%;width:1px;height:6vh;
 #wm{opacity:0;font-size:11px;letter-spacing:.28em;pointer-events:none;transition:opacity .6s}
 footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-left:.3em;color:#d6b258;margin:0 0 .5em}
 #wm{top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 62px 22px 16px;background:linear-gradient(to bottom,#183629 0%,#183629 56%,rgba(24,54,41,0) 100%);z-index:8;color:#d6b258;font-size:11px;letter-spacing:.28em}
+.jn-list{display:grid;gap:4px;margin-top:4vh}
+.jn{display:block;text-decoration:none;color:var(--ink);border-top:1px solid rgba(169,133,54,.45);padding:22px 0 26px}
+.jn:hover b{color:#f6e3a1}
+.jn .jc{display:inline-block;font-size:11px;letter-spacing:.22em;color:#d6b258;border:1px solid rgba(169,133,54,.5);padding:1px 8px;margin-bottom:12px}
+.jn b{display:block;font:600 22px/1.45 "Noto Serif TC",serif;letter-spacing:.08em;color:#efe6d0;transition:color .3s}
+.jn i{display:block;font-style:normal;font-size:14.5px;line-height:1.8;color:var(--mut);margin-top:6px}
+.jn small{display:block;font-size:12px;letter-spacing:.14em;color:#9db0a3;margin-top:12px}
+.jn-more{display:inline-block;margin-top:2.6vh;padding:11px 24px;border:1px solid #a98536;color:#d6b258;letter-spacing:.2em;text-decoration:none;font-size:14px}
+@media(min-width:720px){.jn-list{grid-template-columns:repeat(3,1fr);gap:0 28px}}
+.fb{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;display:flex;align-items:center;gap:10px;background:rgba(24,54,41,.94);border:1px solid #a98536;color:#d6b258;padding:10px 16px 10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 6px 22px rgba(8,24,17,.45);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;pointer-events:none;font:inherit}
+.fb.on{opacity:1;transform:none;pointer-events:auto}
+.fb .zh{font-size:14px;letter-spacing:.14em}.fb .en{font-size:13px;letter-spacing:.12em}
+.fb b{font-weight:400;font-size:18px;line-height:1;margin-left:2px}
+.jm{position:fixed;inset:0;z-index:60;background:rgba(6,18,12,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.jm.open{opacity:1;visibility:visible}
+.jms{position:relative;width:min(560px,100%);max-height:78vh;overflow:auto;background:#1e3f33;border:1px solid #a98536;padding:30px 24px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .35s}
+.jm.open .jms{transform:none}
+.jm .kk{font-size:12px;letter-spacing:.3em;color:#d6b258;margin-bottom:1em;display:flex;gap:12px;align-items:center}
+.jm .kk:after{content:"";height:1px;width:48px;background:rgba(169,133,54,.6)}
+.jmt{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.1em;margin:0 0 .6em}
+.jm .jn-more{margin-top:1.4em}
 </style>
 </head>
 <body class="ng">
@@ -387,11 +411,33 @@ if(ps<.26)ey=-34;emb2.style.top=ey+'px';bn.style.height=Math.max(0,ey+34)+'px';
 RO.forEach(function(e,i){e.style.setProperty('--v',sm(TA[i]-.07,TA[i]-.01,ps).toFixed(3))});
 var c3=sm(.76,.86,ps);el.c3.style.opacity=c3;el.c3.style.transform='translateY('+((1-c3)*14)+'px)';
 document.body.classList.toggle('lt',b>.5&&ps<.22)}else{document.body.classList.remove('lt')}
-bar.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-vh)*100)+'%';wmE.style.opacity=scrollY>vh*.5?1:0;
+bar.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-vh)*100)+'%';var _f=document.getElementById('fb'),_j=document.getElementById('jm');if(_f&&_j){var _c=document.getElementById('craft');_f.classList.toggle('on',!!_c&&_c.getBoundingClientRect().top<vh*.7&&!_j.classList.contains('open'));}wmE.style.opacity=scrollY>vh*.5?1:0;
 root.style.setProperty('--s',((scrollY/vh*.18)%1).toFixed(3))}
 loop();
 function ldDone(){if(!document.body.classList.contains('ng'))return;var l=document.getElementById('ld');l.classList.add('off');document.body.classList.remove('ng');t0=performance.now();setTimeout(function(){l.remove()},900)}
 if(document.readyState=='complete')setTimeout(ldDone,600);else addEventListener('load',function(){setTimeout(ldDone,600)});setTimeout(ldDone,7000);
+
+document.addEventListener('DOMContentLoaded',function(){var fb=document.getElementById('fb'),jm=document.getElementById('jm'),jmx=document.getElementById('jmx');
+function jmOpen(){jm.classList.add('open');fb.classList.remove('on');document.body.style.overflow='hidden';jmx.focus()}
+function jmClose(){jm.classList.remove('open');document.body.style.overflow='';fb.focus()}
+fb.addEventListener('click',jmOpen);jmx.addEventListener('click',jmClose);
+jm.addEventListener('click',function(e){if(e.target===jm)jmClose()});
+addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains('open'))jmClose()});
+});
 </script>
+<button id="fb" class="fb" aria-label="更多香事小知識" aria-controls="jm"><span class="zh">更多香事小知識</span><span class="en">More notes</span><b aria-hidden="true">›</b></button>
+<div id="jm" class="jm" role="dialog" aria-modal="true" aria-labelledby="jmt">
+<div class="jms">
+<button class="x" id="jmx" aria-label="Close">×</button>
+<div class="kk"><span class="zh">香事筆記</span><span class="en">JOURNAL</span></div>
+<h3 class="jmt g" id="jmt"><span class="zh">關於線香的小知識</span><span class="en">Notes on incense</span></h3>
+{% if site.posts.size > 0 %}
+{% for post in site.posts limit:3 %}
+<a class="jn" href="{{ post.url | relative_url }}"><span class="jc">{{ post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%Y.%m.%d" }}</small></a>
+{% endfor %}
+{% endif %}
+<a class="jn-more" href="{{ '/journal/' | relative_url }}"><span class="zh">閱讀更多筆記</span><span class="en">Read more notes</span></a>
+</div>
+</div>
 </body>
 </html>
