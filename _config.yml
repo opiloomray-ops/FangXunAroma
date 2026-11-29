@@ -1,0 +1,7 @@
+title: 香事筆記 · 芳巽堂
+description: 芳巽堂的線香知識與選香指南
+url: "https://opiloomray-ops.github.io"
+baseurl: "/FangXunAroma"
+lang: zh-Hant
+plugins:
+  - jekyll-sitemap
