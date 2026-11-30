@@ -7,6 +7,7 @@ description: "照著明代香譜《香乘》復刻「靈犀香」，直接點火
 keywords: "靈犀香, 香乘, 隔火空薫, 合香, 零陵香, 藿香"
 image: /images/cover-lingxi.jpg
 image_alt: "裝有靈犀香粉的玻璃罐，罐身貼著「靈犀」標籤，旁邊是木匙，背景有一座香爐"
+alt_url: /journal/en/lingxi-incense/
 permalink: /journal/lingxi-incense/
 ---
 
