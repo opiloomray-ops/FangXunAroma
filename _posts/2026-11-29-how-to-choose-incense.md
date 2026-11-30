@@ -6,7 +6,7 @@ category: 初選指南
 description: "第一次買線香怎麼選？芳巽堂整理給線香新手的 3 個挑香原則，從研萃系列的單方木質調、使用空間大小到精巧試香包裝，帶你避開過度濃烈的氣味，在日常中輕鬆找到最適合自己的手工線香。"
 keywords: "第一次買線香怎麼選, 線香推薦, 線香新手, 手工線香, 芳巽堂, 研萃系列, 複調系列"
 image: /images/cover-first-incense.jpg
-image_alt: "陶瓷香插上燃著一支線香，旁邊是木材"
+image_alt: "一位男士在窗邊手持一支燃燒中的線香，桌上放著一盒藍白色包裝的線香"
 alt_url: /journal/en/how-to-choose-incense/
 permalink: /journal/how-to-choose-incense/
 ---
