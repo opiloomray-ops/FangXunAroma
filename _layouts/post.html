@@ -25,6 +25,8 @@
   "headline": {{ page.title | jsonify }},
   "description": {{ page.description | jsonify }},
   "inLanguage": "zh-Hant",
+  "articleSection": {{ page.category | jsonify }},
+  "keywords": {{ page.keywords | jsonify }},
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "image": {% if page.image %}{{ page.image | absolute_url | jsonify }}{% else %}{{ '/og.jpg' | absolute_url | jsonify }}{% endif %},
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
