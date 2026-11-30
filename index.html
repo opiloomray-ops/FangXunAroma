@@ -231,7 +231,7 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .jm .kk:after{content:"";height:1px;width:48px;background:rgba(169,133,54,.6)}
 .jmt{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.1em;margin:0 0 .6em}
 .jm .jn-more{margin-top:1.4em}
-.jm .th{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px;border:1px solid rgba(169,133,54,.4)}
+.jm .jn-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px;border:1px solid rgba(169,133,54,.4)}
 </style>
 </head>
 <body class="ng">
@@ -431,12 +431,12 @@ addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains
 <div class="jms">
 <button class="x" id="jmx" aria-label="Close">×</button>
 <div class="kk"><span class="zh">香事筆記</span><span class="en">JOURNAL</span></div>
-<h3 class="jmt g" id="jmt"><span class="zh">關於線香的小知識</span><span class="en">Notes on incense</span></h3>
+<h3 class="jmt g" id="jmt"><span class="zh">關於香，你可能不知道的事</span><span class="en">Things You May Not Know About Incense</span></h3>
 <div class="zh">
 {% assign zh_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
 {% if zh_posts.size > 0 %}
 {% for post in zh_posts limit:3 %}
-<a class="jn" href="{{ post.url | relative_url }}">{% if post.image %}<img class="th" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}">{% endif %}<span class="jc">{{ post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%Y.%m.%d" }}</small></a>
+<a class="jn" href="{{ post.url | relative_url }}">{% if post.image %}<img class="jn-img" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}">{% endif %}<span class="jc">{{ post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%Y.%m.%d" }}</small></a>
 {% endfor %}
 {% endif %}
 <a class="jn-more" href="{{ '/journal/' | relative_url }}">閱讀更多筆記</a>
@@ -445,7 +445,7 @@ addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains
 {% assign en_posts = site.posts | where: "lang", "en" %}
 {% if en_posts.size > 0 %}
 {% for post in en_posts limit:3 %}
-<a class="jn" href="{{ post.url | relative_url }}">{% if post.image %}<img class="th" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}">{% endif %}<span class="jc">{{ post.category_en | default: post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%b %d, %Y" }}</small></a>
+<a class="jn" href="{{ post.url | relative_url }}">{% if post.image %}<img class="jn-img" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}">{% endif %}<span class="jc">{{ post.category_en | default: post.category }}</span><b>{{ post.title }}</b><i>{{ post.description }}</i><small>{{ post.date | date: "%b %d, %Y" }}</small></a>
 {% endfor %}
 {% endif %}
 <a class="jn-more" href="{{ '/journal/en/' | relative_url }}">Read more notes</a>
