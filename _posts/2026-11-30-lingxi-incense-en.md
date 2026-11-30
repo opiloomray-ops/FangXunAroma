@@ -5,7 +5,7 @@ title: "Why Does Lingxi Incense Have No Rhinoceros Horn? A Ming Dynasty Herbal F
 date: 2026-11-30
 category: 香味故事
 category_en: Stories
-description: "We recreated Lingxi Incense from the Ming dynasty handbook Xiangcheng. Its four herbs contain no rhinoceros horn, and the formula comes alive through heat-shielded fumigation (隔火空薫)."
+description: "We recreated Lingxi Incense from the Ming dynasty handbook Xiangcheng. Its four herbs contain no rhinoceros horn, and the formula comes alive through heat-shielded fumigation (隔火空熏)."
 keywords: "Lingxi incense, Xiangcheng, heat-shielded fumigation, Ming dynasty incense, historical incense formula, clove, agastache"
 image: /images/cover-lingxi.jpg
 image_alt: "A glass jar of pale green herbal powder with a label reading 靈犀, beside a wooden spoon, with a bronze burner and thin smoke in the background"
@@ -17,25 +17,41 @@ What comes to mind when you hear the name "Lingxi"?
 
 ## An Old Tale of the Rhinoceros Horn
 
-In the *Baopuzi* (抱朴子) by Ge Hong of the Eastern Jin, the legendary "tongtian rhinoceros horn" (通天犀角) has a white line running through it like thread. Placed among a flock of chickens scattered with rice, the birds would startle and back away at the sight of it. Later writers said that burning powdered horn together with agarwood sent a smoke rising straight into the sky, able to pierce dark clouds. It sounds mysterious and bold, as if lighting it could chase away every unseen thing.
+In the *Baopuzi* (抱朴子), a Jin dynasty text, the legendary "tongtian rhinoceros horn" (通天犀角) has a white line running through it like thread. Placed in a heap of rice among a flock of chickens, the birds would startle and back away. People also said that powdered horn burned together with agarwood sends a smoke that rises straight into the sky and can part the dark clouds. It sounds mysterious and bold, as if lighting it could drive away every unseen thing.
+
+## Lighting the Horn to See Into Water
+
+Beyond the *Baopuzi*, the Eastern Jin has another story about rhinoceros horn. The *Jin Shu* (晉書), volume 67, in the biography of Wen Jiao (溫嶠傳), records that when Wen Jiao passed Niuzhu Cape (牛渚磯), he heard the water there was deep and hard to measure, and that monsters were said to lie beneath. So he lit a rhinoceros horn to look into the water. In its light, many strange water creatures appeared, some dressed in red and riding in carriages.
+
+In the imagination of the ancients, rhinoceros horn could reveal what was hidden, and incense smoke could carry away unclean air. These legends of "warding off evil and avoiding impurity" reflect exactly the imagination and romance the ancients placed in fragrance.
 
 ## Testing the Formula from the *Xiangcheng*
 
-Then I opened the Ming dynasty incense handbook *Xiangcheng* (香乘), volume 17, "Methods for Blending Many Fine Incenses" (法和眾妙香). I followed the Lingxi Incense formula, ground the ingredients to powder, piled the powder up, and lit it directly. For a moment I thought the ancients had fooled me.
+Then I opened the Ming dynasty incense handbook *Xiangcheng* (香乘), volume 17, "Methods for Blending Many Fine Incenses" (法和眾妙香), and followed the Lingxi Incense formula with high hopes. I ground the ingredients to powder, piled the powder up, and lit it directly. I almost thought the ancients had fooled me.
 
-It smelled like burning a heap of dry grass, sharp and faintly bitter.
+It smelled like burning a heap of dry grass: sharp, and faintly bitter!
 
-Looking closer at the formula, I understood. There is not a trace of rhinoceros horn in Lingxi Incense. It uses only four classic ingredients: clove (雞舌香), spikenard (甘松), Lingling herb (零陵香), and agastache (藿香). The materials are simple and the proportions are clear, which makes it one of the easiest historical blends for a beginner to try.
-
-<!-- Image placeholder: testing the formula -->
+Looking at the formula more closely, I understood. There is not a trace of rhinoceros horn in Lingxi Incense. It uses only four classic ingredients: clove (雞舌香), spikenard (甘松), Lingling herb (零陵香), and agastache (藿香). The materials are simple and the proportions clear, which makes it one of the easiest historical compound incenses for a beginner to make.
 
 <figure>
-<img src="{{ '/images/inline-lingxi-herbs.jpg' | relative_url }}" alt="Dried herbs and cloves in ceramic bowls on a wooden table, with brass mortars and warm light in the background" width="1200" height="675" loading="lazy">
+<img src="{{ '/images/inline-lingxi-herbs.jpg' | relative_url }}" alt="Dried herbs and cloves in ceramic bowls on a wooden table, with brass mortars in the background" width="1200" height="675" loading="lazy">
+<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">Illustration: dried herbs and cloves (not the product itself)</figcaption>
 </figure>
+
+## The Four Herbs and a Story of Holding Fragrance: The Idea of "Burning the Horn" Hidden in the Name
+
+After the failed test, I began to study the scent and character each of these four materials brings:
+
+- **Clove (雞舌香):** Its main component is eugenol, with a warm, spicy aroma. In botanical observation, it has been noted to deter certain insects. The ancients even held it in the mouth when reporting to the throne: the *Han Guan Yi* (漢官儀) records that secretaries of the Eastern Han held clove in their mouths before reporting. The *Taiping Yulan* (太平御覽) also tells of the attendant Diao Cun (刁存), elderly and with bad breath, who was given a nail-shaped clove by Emperor Huan of the Han. He took it for poison and went home to say farewell to his family, only to learn it was a misunderstanding.
+- **Spikenard (甘松):** Its roots and rhizomes contain nardosinone and other sesquiterpenoids. The scent is calm, woody and herbal, and some studies have observed potential antibacterial and anti-moth properties.
+- **Lingling herb (零陵香):** Its scent is clear and fragrant. In traditional spice use and fragrance practice, it is commonly recorded for repelling mosquitoes and insects.
+- **Agastache (藿香):** Not the same as patchouli. Its volatile oil contains components such as methyl chavicol and limonene, with a herbal aroma that recalls star anise and mint. Because these monoterpenes evaporate quickly, the scent fades fast, and their deterring effect on mosquitoes and flies is relatively mild.
+
+Looking closely at these four materials, whether they subdue unpleasant odors, freshen the breath, or show deterrent qualities toward insects and odors, each carries a sense of "clearing and driving away." This is close to the idea of burning rhinoceros horn to illuminate and ward off evil. Perhaps that is why the incense is called "Lingxi": the wisdom of driving away and purifying is quietly hidden in its name.
 
 ## Why Heat-Shielded Fumigation
 
-Yet these four herbs are all herbaceous, with no woody content at all, so they cannot withstand a direct open flame. Following ancient practice, the four powders are bound into a paste with refined honey. The instruction "cure, then burn as usual" (窨燒如常法) describes what is known as heat-shielded fumigation (隔火空薫). The mixture is shaped into balls and cured for some time, then removed and warmed slowly over heat shielded by a sheet of mica (雲母片). As the warmth awakens the honey's gentle sweetness and the herbs' cool, clean freshness, the sense of calm that fills the room may be exactly what the ancients sought: an everyday poetry that, without rhinoceros horn, can still "pierce the dark clouds."
+Yet these four herbaceous materials have no woody body to sustain a slow burn, so they cannot withstand a direct open flame. Following the old method, the four powders are bound into balls with refined honey. The instruction "cure, then burn as usual" (窨燒如常法) describes heat-shielded fumigation (隔火空熏): the balls are set aside in a sealed jar to mature for a while, then removed and warmed slowly over heat shielded by a sheet of mica (雲母片). As the gentle warmth awakens the honey's soft sweetness and the herbs' clean, fresh character, the calm that fills the room may be exactly what the ancients enjoyed: an everyday romance that, without rhinoceros horn, can still "part the dark clouds."
 
 ## Original Texts
 
@@ -69,3 +85,5 @@ Yet these four herbs are all herbaceous, with no woody content at all, so they c
 <img src="{{ '/images/scan-xiangcheng-juan17.jpg' | relative_url }}" alt="Scan of Xiangcheng volume 17 showing the Lingxi Incense formula" width="622" height="1080" loading="lazy" style="border:1px solid rgba(169,133,54,.4)">
 <figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">Xiangcheng, volume 17</figcaption>
 </figure>
+
+<p style="font-size:13px;color:#9db0a3;line-height:1.7;margin-top:3em;border-top:1px solid rgba(169,133,54,.3);padding-top:1em">The remarks in this article on mosquito repellence, insect deterrence, anti-moth, antibacterial or medical and health effects of these materials are only literature records and a summary of plant constituents. They do not mean that this incense product has any insect-repellent, antibacterial, or medical or health effect.</p>
