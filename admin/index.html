@@ -55,6 +55,15 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 .preview figcaption{color:#9db0a3;font-size:13px;text-align:center}
 .imgmenu{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;padding:12px;z-index:50;width:min(360px,92vw);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .imgmenu button{text-align:left}
+.alist{border:1px solid #33523f;border-radius:4px;overflow:hidden;margin-top:12px}
+.arow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #33523f;background:#1e3f33}
+.arow:last-child{border-bottom:0}
+.ainfo{flex:1;min-width:0}
+.atitle{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ainfo small{color:#9db0a3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abtns{display:flex;gap:6px;flex:none}
+.abtns button{font-size:13px;padding:4px 10px}
+#as-status{color:#9db0a3;font-size:13px}
 #capdlg{top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:85vh;overflow:auto;width:min(440px,94vw)}
 .fbar{display:flex;gap:8px;justify-content:center;margin-top:6px}
 .fbar button{font-size:12px;padding:4px 8px}
@@ -85,7 +94,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 <div id="list"></div>
 </section>
 <section id="v-edit" hidden>
-<div class="row"><button id="b-back">← 返回列表</button><span class="hint" id="e-state"></span></div>
+<div class="row"><button id="b-back">← 返回列表</button><span class="hint" id="e-state"></span><span id="as-status"></span></div>
 <div class="card">
 <div class="row">
 <label style="flex:1">日期<input type="date" id="f-date"></label>
@@ -132,6 +141,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 <div id="toast" class="toast"></div>
 <div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><p class="hint" id="cap-note"></p><div id="cap-zh-wrap"><label>中文圖說<input id="cap-cap"></label><label>中文替代文字（描述圖片內容）<input id="cap-alt"></label></div><div id="cap-en-wrap" hidden><label>English caption<input id="cap-en-cap"></label><label>English alt text (describe the image)<input id="cap-en-alt"></label><button type="button" id="cap-add" hidden>加入英文版（插入在英文正文游標處）</button></div><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
 <div class="actions">
+<button id="b-cancel">取消</button>
 <button id="b-del" class="danger" hidden>刪除文章</button>
 <button id="b-draft">儲存草稿</button>
 <button id="b-pub" class="primary">發布</button>
@@ -482,12 +492,67 @@ function applyCap(){
 var OWNER='opiloomray-ops', REPO='FangXunAroma', BRANCH='main';
 var TOPICS=[{zh:'初選指南',en:'Where to Begin'},{zh:'香味故事',en:'Stories'},{zh:'氣味圖鑑',en:'Material Guide'},{zh:'手作日常',en:'Handmade Days'}];
 var LB='{'+'{', RB='}'+'}';
-var S={token:'',articles:[],cur:null};
+var S={token:'',articles:[],cur:null,editing:false,busy:false,snap:''};
+var AS={lastCloud:'',timer:null,localTimer:null,cloudTimer:null};
+function snapOf(f){return JSON.stringify({d:f.date,c:f.category,s:f.slug,cv:f.coverFile?f.coverFile.name:'',z:f.zh,e:f.en})}
+function hhmmss(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
+function setAsStatus(t){$('#as-status').textContent=t}
+function localKey(slug){return 'fx_local_'+(slug||'new')}
+function afterOpen(){
+  S.editing=true;
+  S.snap=snapOf(readForm());
+  AS.lastCloud=S.snap;
+  setAsStatus('');
+  var k=localKey(S.cur&&S.cur.slug);
+  var raw=localStorage.getItem(k);
+  if(raw){
+    try{
+      var b=JSON.parse(raw);
+      if(snapOf(b.form)!==S.snap && confirm('這台裝置上有較新的未儲存內容（'+new Date(b.t).toLocaleString()+'）。要還原嗎？')){
+        setFormValues(b.form);
+        setAsStatus('已還原本機暫存');
+      }
+    }catch(e){}
+  }
+}
+function setFormValues(v){
+  $('#f-date').value=v.date||today();
+  $('#f-cat').value=v.category||TOPICS[0].zh;
+  $('#f-slug').value=v.slug||'';
+  $('#z-title').value=v.zh.title||'';$('#z-desc').value=v.zh.description||'';$('#z-kw').value=v.zh.keywords||'';$('#z-alt').value=v.zh.alt||'';$('#z-body').value=v.zh.body||'';
+  $('#e-title').value=v.en.title||'';$('#e-desc').value=v.en.description||'';$('#e-kw').value=v.en.keywords||'';$('#e-alt').value=v.en.alt||'';$('#e-body').value=v.en.body||'';
+  renderPreview('z');renderPreview('e');
+}
+function saveLocal(){
+  if(!S.editing) return;
+  var f=readForm();
+  if(snapOf(f)===S.snap){setAsStatus('');return}
+  localStorage.setItem(localKey(f.slug||(S.cur&&S.cur.slug)),JSON.stringify({t:Date.now(),form:{date:f.date,category:f.category,slug:f.slug,zh:f.zh,en:f.en}}));
+  setAsStatus('有未儲存的變更；已自動暫存於本機 '+hhmmss());
+}
+function onEditInput(){
+  if(!S.editing) return;
+  var f=readForm();
+  if(snapOf(f)!==S.snap) setAsStatus('有未儲存的變更…');
+  clearTimeout(AS.localTimer);
+  AS.localTimer=setTimeout(saveLocal,2000);
+}
+async function cloudAutosave(){
+  if(!S.editing||S.busy) return;
+  var cur=S.cur||{};
+  if(cur.status!=='new'&&cur.status!=='draft') return;
+  var f=readForm();
+  if(!validSlug(f.slug)||!f.zh.title||!f.zh.body.trim()) return;
+  if(snapOf(f)===AS.lastCloud) return;
+  await save(false,{silent:true});
+}
+/*AUTOSAVE*/
+
 function $(s){return document.querySelector(s)}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function msg(t,isErr){var m=$('#msg');m.textContent=t||'';m.className='msg'+(isErr?' err':'');if(t&&(isErr||/^已/.test(t)))toast(t,isErr)}
 function toast(t,isErr){var el=$('#toast');el.textContent=t;el.className='toast show'+(isErr?' err':'');clearTimeout(toast.h);toast.h=setTimeout(function(){el.className='toast'},4500)}
-function setBusy(b){document.querySelectorAll('button').forEach(function(x){if(x.id!=='b-logout')x.disabled=b})}
+function setBusy(b){S.busy=b;document.querySelectorAll('button').forEach(function(x){if(x.id!=='b-logout')x.disabled=b})}
 function show(v){['v-login','v-list','v-edit'].forEach(function(id){$('#'+id).hidden=(id!==v)});$('#b-logout').hidden=(v==='v-login')}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function utf8b64(str){var b=new TextEncoder().encode(str);return bytesb64(b)}
@@ -543,12 +608,13 @@ function renderList(){
   var h='';
   if(!S.articles.length) h='<p class="hint">還沒有文章。</p>';
   S.articles.forEach(function(a,i){
-    h+='<div class="item"><span class="tag">'+(a.status==='draft'?'草稿':'已發布')+'</span>'+(a.en?'<span class="tag">有英文版</span>':'<span class="tag">只有中文</span>')+'<b>'+esc(a.title)+'</b><small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small>'
-      +'<div class="row" style="margin-top:8px"><button data-i="'+i+'" data-t="z">編輯中文</button><button data-i="'+i+'" data-t="e">'+(a.en?'編輯English':'新增English')+'</button></div></div>';
+    h+='<div class="arow"><div class="ainfo"><div class="atitle">'+(a.status==='draft'?'<span class="tag">草稿</span>':'')+esc(a.title)+'</div>'
+      +'<small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small></div>'
+      +'<div class="abtns"><button class="sm" data-i="'+i+'" data-t="z">中文</button><button class="sm" data-i="'+i+'" data-t="e">'+(a.en?'English':'＋English')+'</button></div></div>';
   });
-  $('#list').innerHTML=h;
-  document.querySelectorAll('#list button[data-i]').forEach(function(b){
-    b.onclick=function(){openEditor(S.articles[+b.dataset.i],b.dataset.t)};
+  $('#list').innerHTML='<div class="alist">'+h+'</div>';
+  document.querySelectorAll('#list button[data-i]').forEach(function(btn){
+    btn.onclick=function(){openEditor(S.articles[+btn.dataset.i],btn.dataset.t)};
   });
 }
 function fillCats(){
@@ -559,8 +625,9 @@ function setTab(t){
   $('#p-z').hidden=(t!=='z');$('#p-e').hidden=(t!=='e');
 }
 function openNew(){
-  S.cur={zh:null,en:null,status:'new',coverOld:''};
+  S.cur={zh:null,en:null,status:'new',slug:'',coverOld:''};
   fillForm({date:today(),category:TOPICS[0].zh,slug:'',cover:'',zh:null,en:null});
+  afterOpen();
   $('#e-state').textContent='新文章';
   $('#b-del').hidden=true;
   setButtons('new');
@@ -569,6 +636,7 @@ function openNew(){
 function openEditor(a,lang){
   S.cur={zh:a.zh,en:a.en,status:a.status,slug:a.slug,coverOld:(a.zh&&a.zh.vals.image)||(a.en&&a.en.vals.image)||''};
   fillForm(a);
+  afterOpen();
   $('#e-state').textContent=(a.status==='draft'?'草稿':'已發布')+'：'+a.slug;
   $('#b-del').hidden=false;
   setButtons(a.status);
@@ -648,7 +716,8 @@ async function insertInline(p){
   }catch(e){msg('上傳失敗：'+e.message,true)}
   setBusy(false);
 }
-async function save(publish){
+async function save(publish,opts){
+  var silentOk=false;
   var f=readForm();
   if(!f.slug||!validSlug(f.slug)){msg('網址代碼格式錯誤（英文小寫與連字號）',true);return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(f.date)){msg('請選擇日期',true);return}
@@ -656,7 +725,8 @@ async function save(publish){
   var hasEn=!!(f.en.title||f.en.body.trim());
   if(hasEn&&(!f.en.title||!f.en.description||!f.en.body.trim())){msg('英文版需要標題、描述與正文；若不做英文版請全部留空',true);return}
   var cur=S.cur||{};
-  if(cur.en&&!hasEn&&!confirm('英文內容已清空，會刪除英文版檔案，確定嗎？')) return;
+  if(cur.en&&!hasEn&&opts&&opts.silent) return false;
+  if(cur.en&&!hasEn&&!confirm('英文內容已清空，會刪除英文版檔案，確定嗎？')) return false;
   var topic=TOPICS.filter(function(t){return t.zh===f.category})[0]||TOPICS[0];
   setBusy(true);
   try{
@@ -687,12 +757,24 @@ async function save(publish){
     for(var j=0;j<old.length;j++){
       if(newPaths.indexOf(old[j].path)<0) await delFile(old[j].path,old[j].sha,'admin: remove '+old[j].path);
     }
-    await loadArticles();
-    renderList();
-    show('v-list');
-    msg(publish?'已發布，網站約一兩分鐘後更新':'已儲存為草稿');
-  }catch(e){msg('儲存失敗：'+e.message,true)}
+    localStorage.removeItem(localKey(f.slug));
+    if(opts&&opts.silent){
+      await loadArticles();
+      var na=S.articles.filter(function(x){return x.slug===f.slug})[0];
+      if(na){S.cur={zh:na.zh,en:na.en,status:na.status,slug:na.slug,coverOld:(na.zh&&na.zh.vals.image)||(na.en&&na.en.vals.image)||''}}
+      S.snap=snapOf(readForm());AS.lastCloud=S.snap;
+      setAsStatus('已自動儲存到雲端草稿 '+hhmmss());
+      silentOk=true;
+    }else{
+      await loadArticles();renderList();S.editing=false;show('v-list');
+      msg(publish?'已發布，網站約一兩分鐘後更新':'已儲存為草稿');
+    }
+  }catch(e){
+    if(opts&&opts.silent) setAsStatus('雲端自動儲存失敗：'+e.message);
+    else msg('儲存失敗：'+e.message,true);
+  }
   setBusy(false);
+  return silentOk;
 }
 async function deleteArticle(){
   var cur=S.cur||{};
@@ -751,6 +833,12 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   });
   $('#auto-apply').onclick=applyAuto;
+  $('#b-cancel').onclick=function(){
+    if(snapOf(readForm())!==S.snap && !confirm('有未儲存的變更，確定要離開嗎？（本機暫存會保留，下次打開可還原）')) return;
+    S.editing=false;show('v-list');msg('');
+  };
+  $('#v-edit').addEventListener('input',onEditInput);
+  AS.cloudTimer=setInterval(cloudAutosave,120000);
   ['z','e'].forEach(function(l){
     var pv=$('#prev-'+l);
     pv.addEventListener('click',function(e){
