@@ -1,16 +1,16 @@
 ---
-layout: post-en
-lang: en
+layout: "post-en"
+lang: "en"
 title: "How to Choose Your First Incense? 3 Tips | FangXun Aroma Incense"
 date: 2026-11-29
-category: 初選指南
-category_en: Where to Begin
+category: "初選指南"
+category_en: "Where to Begin"
 description: "Wondering how to choose incense sticks for the first time? FangXun Aroma Incense shares 3 beginner-friendly tips, from our Essence Lab woody notes to room size and compact packaging, plus a quick FAQ to help you find your signature handcrafted incense."
 keywords: "how to choose incense, first time incense, incense for beginners, handmade incense, FangXun Aroma Incense, Essence Lab, Blend Lab"
-image: /images/cover-first-incense.jpg
+image: "images/how-to-choose-incense/cover.jpg"
 image_alt: "A man by a sunny window holding a burning incense stick, with a blue and cream box of incense on the table"
-alt_url: /journal/how-to-choose-incense/
-permalink: /journal/en/how-to-choose-incense/
+alt_url: "/journal/how-to-choose-incense/"
+permalink: "/journal/en/how-to-choose-incense/"
 ---
 
 When setting up at local craft markets, I often see visitors linger at the booth, smelling different sticks before hesitating and asking, "It's my first time buying incense. How do I even choose?"
