@@ -55,6 +55,8 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 .preview figcaption{color:#9db0a3;font-size:13px;text-align:center}
 .imgmenu{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;padding:12px;z-index:50;width:min(360px,92vw);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .imgmenu button{text-align:left}
+.fbar{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.fbar button{font-size:12px;padding:4px 8px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;color:#e8d9a8;padding:10px 16px;border-radius:4px;z-index:80;opacity:0;pointer-events:none;transition:opacity .3s;max-width:92vw;font-size:14px}
 .toast.show{opacity:1}
 .toast.err{color:#f0a090;border-color:#b55a4a}
@@ -105,7 +107,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 <div class="hint">插入配圖：選擇圖片後按「上傳並插入」，會在游標位置放入圖片與圖說。</div>
 <input type="file" id="z-inline-file" accept="image/*">
 <label>圖說<input id="z-inline-cap"></label>
-<label>替代文字（可空白，預設用圖說）<input id="z-inline-alt"></label>
+<label>替代文字（描述圖片內容，必填）<input id="z-inline-alt"></label>
 <div class="actions" style="margin:6px 0 0"><button id="z-ins">上傳並插入</button></div>
 </div>
 </div>
@@ -121,13 +123,13 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 <div class="hint">插入配圖：選擇圖片後按「上傳並插入」，會在游標位置放入圖片與圖說。</div>
 <input type="file" id="e-inline-file" accept="image/*">
 <label>圖說<input id="e-inline-cap"></label>
-<label>替代文字（可空白，預設用圖說）<input id="e-inline-alt"></label>
+<label>替代文字（描述圖片內容，必填）<input id="e-inline-alt"></label>
 <div class="actions" style="margin:6px 0 0"><button id="e-ins">上傳並插入</button></div>
 </div>
 </div>
 <div id="auto-p" hidden><b>自動排版預覽（可直接修改）</b><input type="hidden" id="auto-lang"><textarea id="auto-out"></textarea><div class="actions" style="margin:6px 0 0"><button id="auto-cancel">取消</button><button class="primary" id="auto-apply">套用到正文</button></div></div><div id="chk" hidden></div>
 <div id="toast" class="toast"></div>
-<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><label>圖說<input id="cap-cap"></label><label>替代文字（alt，留空則與圖說相同）<input id="cap-alt"></label><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
+<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><label>圖說<input id="cap-cap"></label><label>替代文字（描述圖片內容，給看不到圖的人與搜尋引擎）<input id="cap-alt"></label><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
 <div class="actions">
 <button id="b-del" class="danger" hidden>刪除文章</button>
 <button id="b-draft">儲存草稿</button>
@@ -266,6 +268,9 @@ function checkFormat(lang){
   var imgs=body.match(/<img [^>]*>/g)||[];
   imgs.forEach(function(im){if(!/alt="[^"]+"/.test(im)) w.push({l:'err',m:'有圖片沒有替代文字（alt）'})});
   var figs=(body.match(/<figure/g)||[]).length, caps=(body.match(/<figcaption/g)||[]).length;
+  var sameAlt=false,figRe=/<figure[\s\S]*?<\/figure>/g,fx;
+  while((fx=figRe.exec(body))){var aa=(fx[0].match(/alt="([^"]*)"/)||[])[1]||'',cc=((fx[0].match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)||[])[1]||'').trim();if(aa&&cc&&aa===cc) sameAlt=true}
+  if(sameAlt) w.push({l:'info',m:'有圖的替代文字和圖說相同。替代文字建議描述圖片內容（例如「線香在香插上燃燒，旁邊是木材」），圖說則補充來源或背景'});
   if(figs>caps) w.push({l:'warn',m:'有 '+(figs-caps)+' 張圖沒有圖說'});
   if(!/^## /m.test(body)) w.push({l:'info',m:'沒有小標題（##），建議分段加上小標題，有助於閱讀與搜尋'});
   if(z==='z'){
@@ -336,10 +341,27 @@ function mdLite(src){
   flushP();flushQ();
   return out.join('\n');
 }
+function attachRetry(im,n){
+  im.onerror=function(){
+    if(n>=10) return;
+    setTimeout(function(){im.src=im.src.split('?')[0]+'?v='+Date.now();attachRetry(im,n+1)},3000);
+  };
+}
 function renderPreview(lang){
   var el=$('#prev-'+lang);
   if(el.hidden) return;
   el.innerHTML=mdLite($('#'+lang+'-body').value)||'<p class="hint">（正文是空的）</p>';
+  el.querySelectorAll('figure').forEach(function(fg){
+    var im=fg.querySelector('img');if(!im) return;
+    var m=(im.getAttribute('src')||'').match(/\/main\/(images\/[^?]+)/);if(!m) return;
+    var path=m[1];
+    var bar=document.createElement('div');bar.className='fbar';
+    bar.innerHTML='<button type="button" data-a="cap">編輯圖說</button><button type="button" data-a="rep">更換圖片</button>';
+    bar.querySelector('[data-a=cap]').onclick=function(){openCapDlg(lang,path)};
+    bar.querySelector('[data-a=rep]').onclick=function(){IM={lang:lang,path:path};$('#img-rep-file').click()};
+    fg.appendChild(bar);
+    attachRetry(im,0);
+  });
 }
 function togglePreview(lang){
   var el=$('#prev-'+lang);
@@ -401,7 +423,7 @@ function openCapDlg(lang,path){
 function applyCap(){
   var f=findFigure(CAP.lang,CAP.path);
   if(!f){msg('找不到圖片區塊',true);return}
-  var cap=$('#cap-cap').value.trim(), alt=$('#cap-alt').value.trim()||cap;
+  var cap=$('#cap-cap').value.trim(), alt=$('#cap-alt').value.trim();
   var t=f.text.replace(/alt="[^"]*"/,'alt="'+esc(alt)+'"');
   if(/<figcaption[\s\S]*?<\/figcaption>/.test(t)){
     t=t.replace(/<figcaption([^>]*)>[\s\S]*?<\/figcaption>\n?/,function(m,a){return cap?'<figcaption'+a+'>'+esc(cap)+'</figcaption>\n':''});
@@ -568,13 +590,16 @@ async function insertInline(p){
   if(!validSlug(slug)){msg('請先填寫網址代碼（英文小寫與連字號）',true);return}
   var file=$('#'+p+'-inline-file').files[0];
   if(!file){msg('請先選擇圖片',true);return}
-  var cap=$('#'+p+'-inline-cap').value.trim(), alt=$('#'+p+'-inline-alt').value.trim()||cap;
+  var cap=$('#'+p+'-inline-cap').value.trim(), alt=$('#'+p+'-inline-alt').value.trim();
+  if(!alt){msg('請填寫替代文字（描述圖片內容）',true);return}
   var path='images/'+slug+'/inline-'+(countInlineMax(slug)+1)+'.jpg';
   setBusy(true);msg('上傳配圖中…');
   try{
     await uploadImage(path,file,1200,0.85,'admin: inline '+slug);
+    S.bust=Date.now();
     var ta=$('#'+p+'-body');
     ta.setRangeText(figureHtml(path,alt,cap),ta.selectionStart,ta.selectionEnd,'end');
+    renderPreview(p);
     $('#'+p+'-inline-file').value='';
     msg('已上傳並插入：'+path);
   }catch(e){msg('上傳失敗：'+e.message,true)}
