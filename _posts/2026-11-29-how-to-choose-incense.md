@@ -17,6 +17,7 @@ permalink: "/journal/how-to-choose-incense/"
 
 <figure>
 <img src="{{ '/images/inline-wood-incense.jpg' | relative_url }}" alt="陶瓷香插上燃著一支線香，旁邊是一盤木材，窗邊灑進柔和的午後光" width="1200" height="900" loading="lazy">
+<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">線香不同香水，點燃前後氣味變化大，但有三個挑香原則，你能順利找到屬於自己的命定香氣。</figcaption>
 </figure>
 
 <!-- 圖片預留位置：原則一 -->
