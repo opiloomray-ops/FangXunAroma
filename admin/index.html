@@ -543,10 +543,13 @@ function renderList(){
   var h='';
   if(!S.articles.length) h='<p class="hint">還沒有文章。</p>';
   S.articles.forEach(function(a,i){
-    h+='<button class="item" data-i="'+i+'"><span class="tag">'+(a.status==='draft'?'草稿':'已發布')+'</span>'+(a.en?'<span class="tag">EN</span>':'')+'<b>'+esc(a.title)+'</b><small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small></button>';
+    h+='<div class="item"><span class="tag">'+(a.status==='draft'?'草稿':'已發布')+'</span>'+(a.en?'<span class="tag">有英文版</span>':'<span class="tag">只有中文</span>')+'<b>'+esc(a.title)+'</b><small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small>'
+      +'<div class="row" style="margin-top:8px"><button data-i="'+i+'" data-t="z">編輯中文</button><button data-i="'+i+'" data-t="e">'+(a.en?'編輯English':'新增English')+'</button></div></div>';
   });
   $('#list').innerHTML=h;
-  document.querySelectorAll('#list .item').forEach(function(b){b.onclick=function(){openEditor(S.articles[+b.dataset.i])}});
+  document.querySelectorAll('#list button[data-i]').forEach(function(b){
+    b.onclick=function(){openEditor(S.articles[+b.dataset.i],b.dataset.t)};
+  });
 }
 function fillCats(){
   $('#f-cat').innerHTML=TOPICS.map(function(t){return '<option value="'+esc(t.zh)+'">'+esc(t.zh)+'</option>'}).join('');
@@ -563,13 +566,13 @@ function openNew(){
   setButtons('new');
   show('v-edit');setTab('z');
 }
-function openEditor(a){
+function openEditor(a,lang){
   S.cur={zh:a.zh,en:a.en,status:a.status,slug:a.slug,coverOld:(a.zh&&a.zh.vals.image)||(a.en&&a.en.vals.image)||''};
   fillForm(a);
   $('#e-state').textContent=(a.status==='draft'?'草稿':'已發布')+'：'+a.slug;
   $('#b-del').hidden=false;
   setButtons(a.status);
-  show('v-edit');setTab('z');
+  show('v-edit');setTab(lang||'z');
 }
 function setButtons(status){
   if(status==='post'){$('#b-pub').textContent='儲存修改';$('#b-draft').textContent='改回草稿'}
