@@ -55,6 +55,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 .preview figcaption{color:#9db0a3;font-size:13px;text-align:center}
 .imgmenu{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;padding:12px;z-index:50;width:min(360px,92vw);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .imgmenu button{text-align:left}
+#capdlg{top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:85vh;overflow:auto;width:min(440px,94vw)}
 .fbar{display:flex;gap:8px;justify-content:center;margin-top:6px}
 .fbar button{font-size:12px;padding:4px 8px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;color:#e8d9a8;padding:10px 16px;border-radius:4px;z-index:80;opacity:0;pointer-events:none;transition:opacity .3s;max-width:92vw;font-size:14px}
@@ -129,7 +130,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 </div>
 <div id="auto-p" hidden><b>自動排版預覽（可直接修改）</b><input type="hidden" id="auto-lang"><textarea id="auto-out"></textarea><div class="actions" style="margin:6px 0 0"><button id="auto-cancel">取消</button><button class="primary" id="auto-apply">套用到正文</button></div></div><div id="chk" hidden></div>
 <div id="toast" class="toast"></div>
-<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><div id="cap-zh-wrap"><label>中文圖說<input id="cap-cap"></label><label>中文替代文字（描述圖片內容）<input id="cap-alt"></label></div><div id="cap-en-wrap" hidden><label>English caption<input id="cap-en-cap"></label><label>English alt text (describe the image)<input id="cap-en-alt"></label></div><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
+<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><p class="hint" id="cap-note"></p><div id="cap-zh-wrap"><label>中文圖說<input id="cap-cap"></label><label>中文替代文字（描述圖片內容）<input id="cap-alt"></label></div><div id="cap-en-wrap" hidden><label>English caption<input id="cap-en-cap"></label><label>English alt text (describe the image)<input id="cap-en-alt"></label></div><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
 <div class="actions">
 <button id="b-del" class="danger" hidden>刪除文章</button>
 <button id="b-draft">儲存草稿</button>
@@ -428,6 +429,7 @@ function openCapDlg(lang,path){
   CAP={path:path};
   $('#cap-zh-wrap').hidden=!fz;
   $('#cap-en-wrap').hidden=!fe;
+  $('#cap-note').textContent=fe?'英文版會同步更新這張圖的圖說與替代文字。':'英文版找不到這張圖（'+path+'）的區塊，所以只會更新中文。若英文版應該有這張圖，請確認英文文章內容。';
   if(fz){$('#cap-cap').value=figCap(fz.text);$('#cap-alt').value=figAlt(fz.text)}
   if(fe){$('#cap-en-cap').value=figCap(fe.text);$('#cap-en-alt').value=figAlt(fe.text)}
   $('#capdlg').hidden=false;
