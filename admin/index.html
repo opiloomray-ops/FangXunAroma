@@ -45,6 +45,16 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 .guide{font-size:12px;color:#9db0a3;margin:4px 0 0;line-height:1.6}
 #chk,#auto-p{background:#14332a;border:1px solid #a98536;padding:10px;margin:10px 0;border-radius:4px}
 #auto-out{min-height:260px}
+.preview{background:#183629;border:1px solid #a98536;padding:18px;margin:10px 0;border-radius:4px;max-height:70vh;overflow:auto;line-height:1.8;color:#efe6d0}
+.preview h2{font-size:20px;color:#d6b258;margin:1.4em 0 .4em}
+.preview h3{font-size:17px;color:#efe6d0;margin:1.2em 0 .3em}
+.preview img{max-width:100%;height:auto;cursor:pointer;outline:1px dashed transparent}
+.preview img:hover{outline-color:#d6b258}
+.preview blockquote{border-left:2px solid #a98536;margin:1.2em 0;padding:.2em 0 .2em 12px;color:#e4dcc6}
+.preview figure{margin:1.4em auto;max-width:420px}
+.preview figcaption{color:#9db0a3;font-size:13px;text-align:center}
+.imgmenu{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;padding:12px;z-index:50;width:min(360px,92vw);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.imgmenu button{text-align:left}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -86,7 +96,8 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 <label>關鍵字（用逗號分隔）<input id="z-kw"></label>
 <label>封面替代文字<input id="z-alt"></label>
 <label>正文<textarea id="z-body" rows="18"></textarea></label>
-<div class="tb" data-l="z"><button type="button" data-act="h2">小標題 H2</button><button type="button" data-act="h3">小節 H3</button><button type="button" data-act="quote">引文</button><button type="button" data-act="trans">譯文</button><button type="button" data-act="plain">一般段落</button><button type="button" data-act="auto">自動排版</button><button type="button" data-act="check">格式檢查</button></div><p class="guide">SEO 規範：正文不用 H1；小標題用 H2，小節用 H3；古籍引文用「引文」按鈕，譯文用「譯文」按鈕；每張圖都要有替代文字與圖說；文末要有功效聲明（提到驅蚊、防蛀等時）。</p>
+<div class="tb" data-l="z"><button type="button" data-act="h2">小標題 H2</button><button type="button" data-act="h3">小節 H3</button><button type="button" data-act="quote">引文</button><button type="button" data-act="trans">譯文</button><button type="button" data-act="plain">一般段落</button><button type="button" data-act="auto">自動排版</button><button type="button" data-act="check">格式檢查</button><button type="button" data-act="preview">預覽</button></div><p class="guide">SEO 規範：正文不用 H1；小標題用 H2，小節用 H3；古籍引文用「引文」按鈕，譯文用「譯文」按鈕；每張圖都要有替代文字與圖說；文末要有功效聲明（提到驅蚊、防蛀等時）。</p>
+<div class="preview" id="prev-z" hidden></div>
 <div class="ins">
 <div class="hint">插入配圖：選擇圖片後按「上傳並插入」，會在游標位置放入圖片與圖說。</div>
 <input type="file" id="z-inline-file" accept="image/*">
@@ -101,7 +112,8 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 <label>關鍵字（用逗號分隔）<input id="e-kw"></label>
 <label>封面替代文字<input id="e-alt"></label>
 <label>正文<textarea id="e-body" rows="18"></textarea></label>
-<div class="tb" data-l="e"><button type="button" data-act="h2">小標題 H2</button><button type="button" data-act="h3">小節 H3</button><button type="button" data-act="quote">引文</button><button type="button" data-act="trans">譯文</button><button type="button" data-act="plain">一般段落</button><button type="button" data-act="auto">自動排版</button><button type="button" data-act="check">格式檢查</button></div><p class="guide">SEO 規範：正文不用 H1；小標題用 H2，小節用 H3；古籍引文用「引文」按鈕，譯文用「譯文」按鈕；每張圖都要有替代文字與圖說；文末要有功效聲明（提到驅蚊、防蛀等時）。</p>
+<div class="tb" data-l="e"><button type="button" data-act="h2">小標題 H2</button><button type="button" data-act="h3">小節 H3</button><button type="button" data-act="quote">引文</button><button type="button" data-act="trans">譯文</button><button type="button" data-act="plain">一般段落</button><button type="button" data-act="auto">自動排版</button><button type="button" data-act="check">格式檢查</button><button type="button" data-act="preview">預覽</button></div><p class="guide">SEO 規範：正文不用 H1；小標題用 H2，小節用 H3；古籍引文用「引文」按鈕，譯文用「譯文」按鈕；每張圖都要有替代文字與圖說；文末要有功效聲明（提到驅蚊、防蛀等時）。</p>
+<div class="preview" id="prev-e" hidden></div>
 <div class="ins">
 <div class="hint">插入配圖：選擇圖片後按「上傳並插入」，會在游標位置放入圖片與圖說。</div>
 <input type="file" id="e-inline-file" accept="image/*">
@@ -111,6 +123,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 </div>
 </div>
 <div id="auto-p" hidden><b>自動排版預覽（可直接修改）</b><input type="hidden" id="auto-lang"><textarea id="auto-out"></textarea><div class="actions" style="margin:6px 0 0"><button id="auto-cancel">取消</button><button class="primary" id="auto-apply">套用到正文</button></div></div><div id="chk" hidden></div>
+<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><input type="file" id="img-rep-file" accept="image/*" hidden>
 <div class="actions">
 <button id="b-del" class="danger" hidden>刪除文章</button>
 <button id="b-draft">儲存草稿</button>
@@ -296,6 +309,76 @@ function applyAuto(){
   msg('已套用自動排版，請再檢查一次');
 }
 /*END TOOLBAR*/
+/*PREVIEW*/
+var IM={lang:'',path:''};
+function inlineMd(x){return String(x).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
+function mdLite(src){
+  var bust=S.bust?('?v='+S.bust):'';
+  var re=new RegExp(LB+"\\s*'([^']+)'\\s*\\|\\s*relative_url\\s*"+RB,'g');
+  var s=String(src).replace(re,function(m,p){return rawUrl(p.replace(/^\//,''))+bust});
+  var lines=s.split('\n'),out=[],para=[],quote=[];
+  function flushP(){if(para.length){out.push('<p>'+inlineMd(para.join('<br>'))+'</p>');para=[]}}
+  function flushQ(){if(quote.length){out.push('<blockquote><p>'+inlineMd(quote.join('<br>'))+'</p></blockquote>');quote=[]}}
+  lines.forEach(function(raw){
+    var l=raw.trim();
+    if(!l){flushP();flushQ();return}
+    if(/^## /.test(l)){flushP();flushQ();out.push('<h2>'+inlineMd(l.slice(3))+'</h2>');return}
+    if(/^### /.test(l)){flushP();flushQ();out.push('<h3>'+inlineMd(l.slice(4))+'</h3>');return}
+    if(/^> /.test(l)){flushP();quote.push(l.slice(2));return}
+    if(/^- /.test(l)){flushP();flushQ();out.push('<p>• '+inlineMd(l.slice(2))+'</p>');return}
+    if(/^<\/?(figure|img|figcaption|blockquote|p|em|div|ul|li)/.test(l)){flushP();flushQ();out.push(raw);return}
+    flushQ();para.push(l);
+  });
+  flushP();flushQ();
+  return out.join('\n');
+}
+function renderPreview(lang){
+  var el=$('#prev-'+lang);
+  if(el.hidden) return;
+  el.innerHTML=mdLite($('#'+lang+'-body').value)||'<p class="hint">（正文是空的）</p>';
+}
+function togglePreview(lang){
+  var el=$('#prev-'+lang);
+  el.hidden=!el.hidden;
+  if(!el.hidden) renderPreview(lang);
+}
+function openImgMenu(lang,path){
+  IM={lang:lang,path:path};
+  $('#im-path').textContent=path;
+  $('#imgmenu').hidden=false;
+}
+function removeFigure(lang,path){
+  var ta=$('#'+lang+'-body');
+  var removed=0;
+  var v=ta.value.replace(/<figure[\s\S]*?<\/figure>\n?/g,function(blk){
+    if(blk.indexOf(path)>=0){removed++;return ''}
+    return blk;
+  });
+  if(!removed){msg('文章中找不到這張圖的圖說區塊。封面請用上方的封面欄位更換',true);return false}
+  ta.value=v;
+  renderPreview(lang);
+  msg('已從文章移除，請按儲存以寫入');
+  return true;
+}
+async function deleteImageFile(lang,path){
+  var cur=S.cur||{};
+  var others=S.articles.filter(function(a){
+    if(a.slug===cur.slug) return false;
+    return [a.zh,a.en].some(function(r){return r&&r.body.indexOf(path)>=0});
+  });
+  if(others.length){msg('這張圖還被其他文章使用：'+others.map(function(a){return a.slug}).join('、'),true);return}
+  if(!confirm('確定刪除圖片檔 '+path+' 嗎？此動作會直接寫入 GitHub。')) return;
+  setBusy(true);
+  try{
+    var sha=await getSha(path);
+    if(sha) await delFile(path,sha,'admin: delete image '+path);
+    removeFigure(lang,path);
+    msg('已刪除圖片檔，並從文章移除（請按儲存）');
+  }catch(e){msg('刪除失敗：'+e.message,true)}
+  setBusy(false);
+}
+/*END PREVIEW*/
+
 
 var OWNER='opiloomray-ops', REPO='FangXunAroma', BRANCH='main';
 var TOPICS=[{zh:'初選指南',en:'Where to Begin'},{zh:'香味故事',en:'Stories'},{zh:'氣味圖鑑',en:'Material Guide'},{zh:'手作日常',en:'Handmade Days'}];
@@ -381,7 +464,7 @@ function openNew(){
   show('v-edit');setTab('z');
 }
 function openEditor(a){
-  S.cur={zh:a.zh,en:a.en,status:a.status,coverOld:(a.zh&&a.zh.vals.image)||(a.en&&a.en.vals.image)||''};
+  S.cur={zh:a.zh,en:a.en,status:a.status,slug:a.slug,coverOld:(a.zh&&a.zh.vals.image)||(a.en&&a.en.vals.image)||''};
   fillForm(a);
   $('#e-state').textContent=(a.status==='draft'?'草稿':'已發布')+'：'+a.slug;
   $('#b-del').hidden=false;
@@ -557,11 +640,40 @@ document.addEventListener('DOMContentLoaded',function(){
         var act=b.dataset.act;
         if(act==='auto') openAuto(lang);
         else if(act==='check') showCheck(lang);
+        else if(act==='preview') togglePreview(lang);
         else tbAct(lang,act);
       };
     });
   });
   $('#auto-apply').onclick=applyAuto;
+  ['z','e'].forEach(function(l){
+    var pv=$('#prev-'+l);
+    pv.addEventListener('click',function(e){
+      if(e.target.tagName==='IMG'){e.preventDefault();var m=(e.target.getAttribute('src')||'').match(/\/main\/(images\/[^?]+)/);if(m) openImgMenu(l,m[1])}
+    });
+    pv.addEventListener('contextmenu',function(e){
+      if(e.target.tagName==='IMG'){e.preventDefault();var m=(e.target.getAttribute('src')||'').match(/\/main\/(images\/[^?]+)/);if(m) openImgMenu(l,m[1])}
+    });
+    $('#'+l+'-body').addEventListener('input',function(){renderPreview(l)});
+  });
+  $('#im-close').onclick=function(){$('#imgmenu').hidden=true};
+  $('#im-rep').onclick=function(){$('#imgmenu').hidden=true;$('#img-rep-file').click()};
+  $('#im-rm').onclick=function(){$('#imgmenu').hidden=true;removeFigure(IM.lang,IM.path)};
+  $('#im-del').onclick=function(){$('#imgmenu').hidden=true;deleteImageFile(IM.lang,IM.path)};
+  $('#img-rep-file').onchange=async function(){
+    var file=this.files[0];this.value='';
+    if(!file) return;
+    var path=IM.path, maxW=/\/cover\./.test(path)?1600:1200;
+    setBusy(true);msg('更換圖片中…');
+    try{
+      await uploadImage(path,file,maxW,0.85,'admin: replace '+path);
+      S.bust=Date.now();
+      renderPreview('z');renderPreview('e');
+      msg('已更換圖片（圖檔已寫入 GitHub，正文文字未變動）');
+    }catch(e){msg('更換失敗：'+e.message,true)}
+    setBusy(false);
+  };
+
   $('#auto-cancel').onclick=function(){$('#auto-p').hidden=true};
   $('#z-ins').onclick=function(){insertInline('z')};
   $('#e-ins').onclick=function(){insertInline('e')};
