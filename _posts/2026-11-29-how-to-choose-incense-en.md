@@ -49,3 +49,8 @@ Incense is deeply personal. A prized, high-grade agarwood that others admire mig
 At FangXun Aroma Incense, we handcraft every stick and pack it in compact, right-sized boxes. This helps the aroma stay fresh until the box is finished and makes storage easy, so you can bring home two or three scents without commitment. Try our <a href="#series-link">Essence Lab</a> and <a href="#series-link-blend">Blend Lab</a> side by side and find the one that slows your breathing.
 
 > "Smoke finds its own fragrance; wood stirs the wind." At FangXun Aroma Incense, we handcraft incense to bring the world of scents we love into everyday life. Don't rush to chase what others call the "best" incense. Let the wisp of smoke that slows your breathing guide you to your signature scent.
+
+<figure>
+<img src="{{ '/images/how-to-choose-incense/inline-1.jpg' | relative_url }}" alt="Fangxuntang handcrafts incense sticks using only pure aromatic ingredients and natural plant binders. Once lit, they release the authentic, delicate sweetness and grounding depth of the raw botanicals." loading="lazy">
+<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">Fangxuntang handcrafts incense sticks using only pure aromatic ingredients and natural plant binders. Once lit, they release the authentic, delicate sweetness and grounding depth of the raw botanicals.</figcaption>
+</figure>
