@@ -19,6 +19,7 @@ That hesitation is completely understandable. Unlike perfume, you cannot test in
 
 <figure>
 <img src="{{ '/images/inline-wood-incense.jpg' | relative_url }}" alt="A stick of incense burning in a ceramic holder on a wooden table, with a plate of wood chips and soft afternoon light from the window" width="1200" height="900" loading="lazy">
+<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">Unlike perfume, incense changes noticeably once lit, but with three tips for choosing a scent, you can easily find your signature aroma.</figcaption>
 </figure>
 
 <!-- Image placeholder: principle 1 -->
