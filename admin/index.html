@@ -129,7 +129,7 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 </div>
 <div id="auto-p" hidden><b>自動排版預覽（可直接修改）</b><input type="hidden" id="auto-lang"><textarea id="auto-out"></textarea><div class="actions" style="margin:6px 0 0"><button id="auto-cancel">取消</button><button class="primary" id="auto-apply">套用到正文</button></div></div><div id="chk" hidden></div>
 <div id="toast" class="toast"></div>
-<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><label>圖說<input id="cap-cap"></label><label>替代文字（描述圖片內容，給看不到圖的人與搜尋引擎）<input id="cap-alt"></label><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
+<div id="imgmenu" class="imgmenu" hidden><div id="im-path" class="hint"></div><button type="button" id="im-rep">更換圖片（上傳新檔）</button><button type="button" id="im-cap">編輯圖說與替代文字</button><button type="button" id="im-rm">從文章移除（需再儲存）</button><button type="button" id="im-del" class="danger">從文章移除並刪除圖片檔</button><button type="button" id="im-close">取消</button></div><div id="capdlg" class="imgmenu" hidden><b>編輯圖說</b><div id="cap-zh-wrap"><label>中文圖說<input id="cap-cap"></label><label>中文替代文字（描述圖片內容）<input id="cap-alt"></label></div><div id="cap-en-wrap" hidden><label>English caption<input id="cap-en-cap"></label><label>English alt text (describe the image)<input id="cap-en-alt"></label></div><div class="actions" style="margin:0"><button type="button" id="cap-cancel">取消</button><button type="button" class="primary" id="cap-save">套用</button></div></div><input type="file" id="img-rep-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0">
 <div class="actions">
 <button id="b-del" class="danger" hidden>刪除文章</button>
 <button id="b-draft">儲存草稿</button>
@@ -404,37 +404,58 @@ async function deleteImageFile(lang,path){
   setBusy(false);
 }
 
-var CAP={lang:'',path:''};
+var CAP={path:''};
 function unesc(x){return String(x).replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}
 function findFigure(lang,path){
   var v=$('#'+lang+'-body').value, re=/<figure[\s\S]*?<\/figure>/g, x;
   while((x=re.exec(v))){ if(x[0].indexOf(path)>=0) return {text:x[0],start:x.index,end:x.index+x[0].length}; }
   return null;
 }
+function figAlt(t){return unesc((t.match(/alt="([^"]*)"/)||[])[1]||'')}
+function figCap(t){return unesc((t.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)||[])[1]||'')}
+function setFig(t,cap,alt){
+  var out=t.replace(/alt="[^"]*"/,'alt="'+esc(alt)+'"');
+  if(/<figcaption[\s\S]*?<\/figcaption>/.test(out)){
+    out=out.replace(/<figcaption([^>]*)>[\s\S]*?<\/figcaption>\n?/,function(m,at){return cap?'<figcaption'+at+'>'+esc(cap)+'</figcaption>\n':''});
+  }else if(cap){
+    out=out.replace('</figure>','<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">'+esc(cap)+'</figcaption>\n</figure>');
+  }
+  return out;
+}
 function openCapDlg(lang,path){
-  var f=findFigure(lang,path);
-  if(!f){msg('文章中找不到這張圖的區塊。封面的圖說請在封面替代文字欄位修改',true);return}
-  CAP={lang:lang,path:path};
-  var alt=unesc((f.text.match(/alt="([^"]*)"/)||[])[1]||'');
-  var cap=unesc((f.text.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)||[])[1]||'');
-  $('#cap-cap').value=cap;$('#cap-alt').value=alt;
-  $('#capdlg').hidden=false;$('#cap-cap').focus();
+  var fz=findFigure('z',path), fe=findFigure('e',path);
+  if(!fz&&!fe){msg('文章中找不到這張圖的區塊。封面的圖說請在封面替代文字欄位修改',true);return}
+  CAP={path:path};
+  $('#cap-zh-wrap').hidden=!fz;
+  $('#cap-en-wrap').hidden=!fe;
+  if(fz){$('#cap-cap').value=figCap(fz.text);$('#cap-alt').value=figAlt(fz.text)}
+  if(fe){$('#cap-en-cap').value=figCap(fe.text);$('#cap-en-alt').value=figAlt(fe.text)}
+  $('#capdlg').hidden=false;
+  (fz?$('#cap-cap'):$('#cap-en-cap')).focus();
 }
 function applyCap(){
-  var f=findFigure(CAP.lang,CAP.path);
-  if(!f){msg('找不到圖片區塊',true);return}
-  var cap=$('#cap-cap').value.trim(), alt=$('#cap-alt').value.trim();
-  var t=f.text.replace(/alt="[^"]*"/,'alt="'+esc(alt)+'"');
-  if(/<figcaption[\s\S]*?<\/figcaption>/.test(t)){
-    t=t.replace(/<figcaption([^>]*)>[\s\S]*?<\/figcaption>\n?/,function(m,a){return cap?'<figcaption'+a+'>'+esc(cap)+'</figcaption>\n':''});
-  }else if(cap){
-    t=t.replace('</figure>','<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">'+esc(cap)+'</figcaption>\n</figure>');
+  var path=CAP.path, changed=[];
+  if(!$('#cap-zh-wrap').hidden){
+    var fz=findFigure('z',path);
+    if(fz){
+      var tz=setFig(fz.text,$('#cap-cap').value.trim(),$('#cap-alt').value.trim());
+      var az=$('#z-body'), vz=az.value;
+      az.value=vz.slice(0,fz.start)+tz+vz.slice(fz.end);
+      changed.push('中文');
+    }
   }
-  var ta=$('#'+CAP.lang+'-body'), v=ta.value;
-  ta.value=v.slice(0,f.start)+t+v.slice(f.end);
+  if(!$('#cap-en-wrap').hidden){
+    var fe=findFigure('e',path);
+    if(fe){
+      var te=setFig(fe.text,$('#cap-en-cap').value.trim(),$('#cap-en-alt').value.trim());
+      var ae=$('#e-body'), ve=ae.value;
+      ae.value=ve.slice(0,fe.start)+te+ve.slice(fe.end);
+      changed.push('English');
+    }
+  }
   $('#capdlg').hidden=true;
-  renderPreview(CAP.lang);
-  msg('已更新圖說，請按儲存以寫入');
+  renderPreview('z');renderPreview('e');
+  msg('已更新'+changed.join('與')+'圖說，請按儲存以寫入');
 }
 /*END PREVIEW*/
 
