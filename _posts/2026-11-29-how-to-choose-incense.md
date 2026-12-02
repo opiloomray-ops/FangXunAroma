@@ -32,6 +32,11 @@ permalink: "/journal/how-to-choose-incense/"
 在芳巽堂的<a href="#series-link">研萃系列</a>裡，我們把單一木頭或樹脂研磨後，只加天然黏粉手工製成線香。沒有多餘的複雜調味，點燃後你能很直接地聞到木頭原本的清甜與沉穩，這也是訓練嗅覺最安全的第一步。
 
 <!-- 圖片預留位置：原則二 -->
+<figure>
+<img src="{{ '/images/how-to-choose-incense/inline-1.jpg' | relative_url }}" alt="芳巽堂以單純香材並加天然黏粉，手工製成線香，點燃後能直接聞到香材原本的清甜與沉穩。" loading="lazy">
+<figcaption style="color:#9db0a3;font-size:13px;text-align:center;margin-top:.6em">芳巽堂以單純香材並加天然黏粉，手工製成線香，點燃後能直接聞到香材原本的清甜與沉穩。</figcaption>
+</figure>
+
 
 ## 原則二：依照「使用空間」決定線香香氣濃淡
 
