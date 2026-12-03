@@ -245,6 +245,8 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .annm[hidden]{display:none!important}
 .annm-s{position:relative;background:#1e3f33;border:1px solid #a98536;width:min(560px,100%);max-height:85vh;overflow:auto;padding:28px 22px calc(26px + env(safe-area-inset-bottom,0px))}
 .annm-x{position:absolute;top:6px;right:12px;background:none;border:0;color:#d6b258;font-size:30px;cursor:pointer;padding:4px 8px}
+.ann-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid rgba(169,133,54,.4);margin-bottom:12px}
+.ann-cta{border:1px solid #d6b258;padding:8px 16px;margin-top:6px;color:#d6b258}
 </style>
 </head>
 <body class="ng">
@@ -311,11 +313,13 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <ul class="ann-list">
 {% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
 <li class="ann-i">
+{% if a.image %}<img class="ann-img" src="{{ a.image | relative_url }}" alt="{{ a.title }}" loading="lazy">{% endif %}
 <div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
-<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% if a.end_time %} {{ a.end_time }}{% endif %}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<div class="ann-d"><span class="zh">{{ a.description | newline_to_br }}</span><span class="en">{{ a.description_en | default: a.description | newline_to_br }}</span></div>
 {% if a.place %}<iframe class="ann-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>
 <a class="ann-go" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener">在 Google 地圖開啟</a>{% endif %}
+{% if a.form %}<a class="ann-go ann-cta" href="{{ a.form }}" target="_blank" rel="noopener"><span class="zh">立即報名</span><span class="en">Register</span></a>{% endif %}
 {% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
 </li>
 {% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
@@ -325,9 +329,13 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <div id="annm-a" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">活動資訊</span><span class="en">Events</span></h3><ul class="ann-list">
 {% for a in items %}
 <li class="ann-i">
+{% if a.image %}<img class="ann-img" src="{{ a.image | relative_url }}" alt="{{ a.title }}" loading="lazy">{% endif %}
 <div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
-<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% if a.end_time %} {{ a.end_time }}{% endif %}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<div class="ann-d"><span class="zh">{{ a.description | newline_to_br }}</span><span class="en">{{ a.description_en | default: a.description | newline_to_br }}</span></div>
+{% if a.place %}<iframe class="ann-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>
+<a class="ann-go" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener">在 Google 地圖開啟</a>{% endif %}
+{% if a.form %}<a class="ann-go ann-cta" href="{{ a.form }}" target="_blank" rel="noopener"><span class="zh">立即報名</span><span class="en">Register</span></a>{% endif %}
 {% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
 </li>
 {% endfor %}
