@@ -60,6 +60,8 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 .seg button.on{background:#a98536;color:#102a1f;font-weight:600}
 .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
 .bar button{height:40px;padding:0 16px;border-radius:6px;font-size:15px}
+.seg.sm{margin-top:10px}
+.seg.sm button{height:36px;font-size:13px}
 .bar .row{gap:10px}
 button{border-radius:6px}
 .alist{border:1px solid #33523f;border-radius:6px;overflow:hidden;margin-top:6px;background:#1e3f33}
@@ -103,6 +105,7 @@ button{border-radius:6px}
 </section>
 <section id="v-list" hidden>
 <div class="seg"><button class="mtab on" data-m="post">文章</button><button class="mtab" data-m="ann">訊息公告</button></div>
+<div class="seg sm" id="subbar"></div>
 <div class="bar"><button class="primary" id="b-new">＋ 新增文章</button><button id="b-refresh">重新整理</button></div>
 <div id="list"></div>
 </section>
@@ -164,7 +167,7 @@ button{border-radius:6px}
 <section id="v-ann" hidden>
 <div class="bar"><button id="an-back">← 返回列表</button><span class="hint" id="an-state"></span></div>
 <div class="card">
-<div class="row"><label style="flex:1">分類<select id="an-cat"><option value="課程">課程</option><option value="活動">活動</option></select></label><label style="flex:1">網址代碼（英文小寫）<input id="an-slug"></label></div>
+<div class="row"><label style="flex:1">分類<select id="an-cat"><option value="課程">課程</option><option value="活動">活動</option></select></label><label style="flex:1">子分類<select id="an-sub"></select></label><label style="flex:1">網址代碼（英文小寫）<input id="an-slug"></label></div>
 <div class="row"><label style="flex:2">開始日期<input type="date" id="an-start"></label><label style="flex:1">開始時間<input type="time" id="an-start-time" value="10:00"></label></div>
 <div class="row"><label style="flex:2">結束日期（可空白）<input type="date" id="an-end"></label><label style="flex:1">結束時間<input type="time" id="an-end-time"></label></div>
 <label>地點（Google 地圖搜尋字，例：臺北西門紅樓）<input id="an-place"></label>
@@ -641,50 +644,42 @@ async function loadArticles(){
   }).sort(function(x,y){return (y.date>x.date?1:y.date<x.date?-1:0)});
 }
 function renderList(){
+  renderSubBar();
   var h='';
-  if(!S.articles.length) h='<p class="hint">還沒有文章。</p>';
-  S.articles.forEach(function(a,i){
+  var rows=S.articles.map(function(a,i){return {a:a,i:i}}).filter(function(r){
+    return S.postFilter==='全部'||((r.a.zh&&r.a.zh.vals.category)===S.postFilter);
+  });
+  if(!rows.length) h='<p class="hint">這個分類還沒有文章。</p>';
+  rows.forEach(function(r){
+    var a=r.a;
     h+='<div class="arow"><div class="ainfo"><div class="atitle">'+(a.status==='draft'?'<span class="tag">草稿</span>':'')+esc(a.title)+'</div>'
       +'<small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small></div>'
-      +'<div class="abtns"><button class="sm" data-i="'+i+'" data-t="z">中文</button><button class="sm" data-i="'+i+'" data-t="e">'+(a.en?'English':'＋English')+'</button></div></div>';
+      +'<div class="abtns"><button class="sm" data-i="'+r.i+'" data-t="z">中文</button><button class="sm" data-i="'+r.i+'" data-t="e">'+(a.en?'English':'＋English')+'</button></div></div>';
   });
   $('#list').innerHTML='<div class="alist">'+h+'</div>';
   document.querySelectorAll('#list button[data-i]').forEach(function(btn){
     btn.onclick=function(){openEditor(S.articles[+btn.dataset.i],btn.dataset.t)};
   });
 }
-
-S.mode='post';S.anns=[];S.annCur=null;
-function syncTabs(){document.querySelectorAll('.mtab').forEach(function(b){b.classList.toggle('on',b.dataset.m===S.mode)});$('#b-new').textContent=S.mode==='post'?'＋ 新增文章':'＋ 新增公告'}
-async function refreshList(){
-  setBusy(true);
-  try{ if(S.mode==='post'){await loadArticles();renderList();} else {await loadAnns();renderAnnList();} msg(''); }
-  catch(e){msg('讀取失敗：'+e.message,true)}
-  setBusy(false);
-}
-function setMode(m){S.mode=m;syncTabs();refreshList()}
-async function loadAnns(){
-  var files=(await listDir('_announcements')).filter(function(f){return f.type==='file'&&/\.md$/.test(f.name)});
-  var recs=await Promise.all(files.map(async function(f){
-    var file=await getFile(f.path);var sp=splitMd(file.text);var vals={};
-    parseFM(sp.fmLines).forEach(function(e){if(e.key)vals[e.key]=e.val});
-    return {path:f.path,sha:file.sha,slug:f.name.replace(/\.md$/,''),vals:vals};
-  }));
-  recs.sort(function(x,y){var a=x.vals.start||'',b=y.vals.start||'';return a<b?1:(a>b?-1:0)});
-  S.anns=recs;
-}
 function renderAnnList(){
+  renderSubBar();
   var h='';
-  if(!S.anns.length) h='<p class="hint">還沒有公告。</p>';
-  S.anns.forEach(function(a,i){
-    var v=a.vals;
-    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+esc(v.title||a.slug)+'</div><small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div><div class="abtns"><button class="sm" data-ai="'+i+'">編輯</button></div></div>';
+  var rows=S.anns.map(function(x,i){return {a:x,i:i}}).filter(function(r){
+    return S.annFilter==='全部'||(r.a.vals.subcategory===S.annFilter);
+  });
+  if(!rows.length) h='<p class="hint">這個分類還沒有公告。</p>';
+  rows.forEach(function(r){
+    var v=r.a.vals;
+    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+(v.subcategory?'<span class="tag">'+esc(v.subcategory)+'</span>':'')+esc(v.title||r.a.slug)+'</div>'
+      +'<small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div>'
+      +'<div class="abtns"><button class="sm" data-ai="'+r.i+'">編輯</button></div></div>';
   });
   $('#list').innerHTML='<div class="alist">'+h+'</div>';
-  document.querySelectorAll('#list button[data-ai]').forEach(function(b){b.onclick=function(){openAnn(S.anns[+b.dataset.ai])}});
+  document.querySelectorAll('#list button[data-ai]').forEach(function(btn){btn.onclick=function(){openAnn(S.anns[+btn.dataset.ai])}});
 }
 function fillAnn(v){
   $('#an-cat').value=v.category||'活動';
+  fillSubOpts($('#an-cat').value,v.subcategory);
   $('#an-start').value=v.start||today();$('#an-start-time').value=v.start_time||'';
   $('#an-end').value=v.end||'';$('#an-end-time').value=v.end_time||'';
   $('#an-slug').value=v.slug||'';$('#an-place').value=v.place||'';
@@ -703,6 +698,7 @@ function buildAnnMd(v){
   if(v.title_en) L.push('title_en: '+JSON.stringify(v.title_en));
   L.push('category: '+JSON.stringify(v.category));
   L.push('start: '+v.start);
+  if(v.subcategory) L.push('subcategory: '+JSON.stringify(v.subcategory));
   if(v.start_time) L.push('start_time: '+JSON.stringify(v.start_time));
   if(v.end) L.push('end: '+v.end);
   if(v.end_time) L.push('end_time: '+JSON.stringify(v.end_time));
@@ -716,7 +712,7 @@ function buildAnnMd(v){
   return L.join('\n')+'\n';
 }
 async function saveAnn(){
-  var v={category:$('#an-cat').value,start:$('#an-start').value,start_time:$('#an-start-time').value,end:$('#an-end').value,end_time:$('#an-end-time').value,
+  var v={category:$('#an-cat').value,subcategory:$('#an-sub').value,start:$('#an-start').value,start_time:$('#an-start-time').value,end:$('#an-end').value,end_time:$('#an-end-time').value,
     slug:$('#an-slug').value.trim(),place:$('#an-place').value.trim(),form:$('#an-form').value.trim(),link:$('#an-link').value.trim(),
     title:$('#an-title').value.trim(),description:$('#an-desc').value.replace(/\s+$/,''),title_en:$('#an-title-en').value.trim(),description_en:$('#an-desc-en').value.replace(/\s+$/,'')};
   var imgFile=$('#an-image').files[0]||null;
@@ -961,6 +957,8 @@ document.addEventListener('DOMContentLoaded',function(){
   $('#an-back').onclick=function(){show('v-list')};
   $('#an-cancel').onclick=function(){show('v-list')};
   $('#an-save').onclick=saveAnn;
+  $('#an-cat').onchange=function(){fillSubOpts(this.value,'')};
+  $('#subbar').onclick=function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;if(S.mode==='post')S.postFilter=b.dataset.f;else S.annFilter=b.dataset.f;if(S.mode==='post')renderList();else renderAnnList();};
   $('#an-image').onchange=function(){var f=this.files[0];if(f){$('#an-img-prev').src=URL.createObjectURL(f);$('#an-img-prev').hidden=false}};
   $('#an-del').onclick=deleteAnn;
   $('#b-refresh').onclick=async function(){setBusy(true);try{await loadArticles();renderList();msg('已更新')}catch(e){msg(e.message,true)}setBusy(false)};
