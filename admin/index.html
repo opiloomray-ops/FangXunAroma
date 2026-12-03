@@ -644,38 +644,47 @@ async function loadArticles(){
   }).sort(function(x,y){return (y.date>x.date?1:y.date<x.date?-1:0)});
 }
 function renderList(){
-  renderSubBar();
   var h='';
-  var rows=S.articles.map(function(a,i){return {a:a,i:i}}).filter(function(r){
-    return S.postFilter==='全部'||((r.a.zh&&r.a.zh.vals.category)===S.postFilter);
-  });
-  if(!rows.length) h='<p class="hint">這個分類還沒有文章。</p>';
-  rows.forEach(function(r){
-    var a=r.a;
+  if(!S.articles.length) h='<p class="hint">還沒有文章。</p>';
+  S.articles.forEach(function(a,i){
     h+='<div class="arow"><div class="ainfo"><div class="atitle">'+(a.status==='draft'?'<span class="tag">草稿</span>':'')+esc(a.title)+'</div>'
       +'<small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small></div>'
-      +'<div class="abtns"><button class="sm" data-i="'+r.i+'" data-t="z">中文</button><button class="sm" data-i="'+r.i+'" data-t="e">'+(a.en?'English':'＋English')+'</button></div></div>';
+      +'<div class="abtns"><button class="sm" data-i="'+i+'" data-t="z">中文</button><button class="sm" data-i="'+i+'" data-t="e">'+(a.en?'English':'＋English')+'</button></div></div>';
   });
   $('#list').innerHTML='<div class="alist">'+h+'</div>';
   document.querySelectorAll('#list button[data-i]').forEach(function(btn){
     btn.onclick=function(){openEditor(S.articles[+btn.dataset.i],btn.dataset.t)};
   });
 }
+
+S.mode='post';S.anns=[];S.annCur=null;S.postFilter='全部';S.annFilter='全部';
+function syncTabs(){document.querySelectorAll('.mtab').forEach(function(b){b.classList.toggle('on',b.dataset.m===S.mode)});$('#b-new').textContent=S.mode==='post'?'＋ 新增文章':'＋ 新增公告'}
+async function refreshList(){
+  setBusy(true);
+  try{ if(S.mode==='post'){await loadArticles();renderList();} else {await loadAnns();renderAnnList();} msg(''); }
+  catch(e){msg('讀取失敗：'+e.message,true)}
+  setBusy(false);
+}
+function setMode(m){S.mode=m;syncTabs();renderSubBar();refreshList()}
+async function loadAnns(){
+  var files=(await listDir('_announcements')).filter(function(f){return f.type==='file'&&/\.md$/.test(f.name)});
+  var recs=await Promise.all(files.map(async function(f){
+    var file=await getFile(f.path);var sp=splitMd(file.text);var vals={};
+    parseFM(sp.fmLines).forEach(function(e){if(e.key)vals[e.key]=e.val});
+    return {path:f.path,sha:file.sha,slug:f.name.replace(/\.md$/,''),vals:vals};
+  }));
+  recs.sort(function(x,y){var a=x.vals.start||'',b=y.vals.start||'';return a<b?1:(a>b?-1:0)});
+  S.anns=recs;
+}
 function renderAnnList(){
-  renderSubBar();
   var h='';
-  var rows=S.anns.map(function(x,i){return {a:x,i:i}}).filter(function(r){
-    return S.annFilter==='全部'||(r.a.vals.subcategory===S.annFilter);
-  });
-  if(!rows.length) h='<p class="hint">這個分類還沒有公告。</p>';
-  rows.forEach(function(r){
-    var v=r.a.vals;
-    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+(v.subcategory?'<span class="tag">'+esc(v.subcategory)+'</span>':'')+esc(v.title||r.a.slug)+'</div>'
-      +'<small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div>'
-      +'<div class="abtns"><button class="sm" data-ai="'+r.i+'">編輯</button></div></div>';
+  if(!S.anns.length) h='<p class="hint">還沒有公告。</p>';
+  S.anns.forEach(function(a,i){
+    var v=a.vals;
+    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+esc(v.title||a.slug)+'</div><small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div><div class="abtns"><button class="sm" data-ai="'+i+'">編輯</button></div></div>';
   });
   $('#list').innerHTML='<div class="alist">'+h+'</div>';
-  document.querySelectorAll('#list button[data-ai]').forEach(function(btn){btn.onclick=function(){openAnn(S.anns[+btn.dataset.ai])}});
+  document.querySelectorAll('#list button[data-ai]').forEach(function(b){b.onclick=function(){openAnn(S.anns[+b.dataset.ai])}});
 }
 function fillAnn(v){
   $('#an-cat').value=v.category||'活動';
@@ -1027,6 +1036,54 @@ document.addEventListener('DOMContentLoaded',function(){
   if(saved){S.token=saved;start().catch(function(e){S.token='';show('v-login');msg('權杖已失效，請重新登入',true)})}
   else show('v-login');
 });
+
+var POST_SUBS=['全部','初選指南','香味故事','氣味圖鑑','手作日常'];
+var ANN_SUBS=['全部','課程製作','市集','品牌活動'];
+var SUB_OPTS={'課程':['課程製作'],'活動':['市集','品牌活動']};
+function fillSubOpts(cat,val){
+  var o=SUB_OPTS[cat]||[];
+  $('#an-sub').innerHTML=o.map(function(x){return '<option value="'+x+'">'+x+'</option>'}).join('');
+  if(val&&o.indexOf(val)>=0) $('#an-sub').value=val;
+}
+function renderSubBar(){
+  var list=S.mode==='post'?POST_SUBS:ANN_SUBS;
+  var cur=S.mode==='post'?S.postFilter:S.annFilter;
+  $('#subbar').innerHTML=list.map(function(x){return '<button type="button" data-f="'+x+'" class="'+(x===cur?'on':'')+'">'+x+'</button>'}).join('');
+}
+function renderList(){
+  renderSubBar();
+  var h='';
+  var rows=S.articles.map(function(a,i){return {a:a,i:i}}).filter(function(r){
+    return S.postFilter==='全部'||((r.a.zh&&r.a.zh.vals.category)===S.postFilter);
+  });
+  if(!rows.length) h='<p class="hint">這個分類還沒有文章。</p>';
+  rows.forEach(function(r){
+    var a=r.a;
+    h+='<div class="arow"><div class="ainfo"><div class="atitle">'+(a.status==='draft'?'<span class="tag">草稿</span>':'')+esc(a.title)+'</div>'
+      +'<small>'+esc(a.date)+'　'+esc((a.zh&&a.zh.vals.category)||'')+'　／　'+esc(a.slug)+'</small></div>'
+      +'<div class="abtns"><button class="sm" data-i="'+r.i+'" data-t="z">中文</button><button class="sm" data-i="'+r.i+'" data-t="e">'+(a.en?'English':'＋English')+'</button></div></div>';
+  });
+  $('#list').innerHTML='<div class="alist">'+h+'</div>';
+  document.querySelectorAll('#list button[data-i]').forEach(function(btn){
+    btn.onclick=function(){openEditor(S.articles[+btn.dataset.i],btn.dataset.t)};
+  });
+}
+function renderAnnList(){
+  renderSubBar();
+  var h='';
+  var rows=S.anns.map(function(x,i){return {a:x,i:i}}).filter(function(r){
+    return S.annFilter==='全部'||(r.a.vals.subcategory===S.annFilter);
+  });
+  if(!rows.length) h='<p class="hint">這個分類還沒有公告。</p>';
+  rows.forEach(function(r){
+    var v=r.a.vals;
+    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+(v.subcategory?'<span class="tag">'+esc(v.subcategory)+'</span>':'')+esc(v.title||r.a.slug)+'</div>'
+      +'<small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div>'
+      +'<div class="abtns"><button class="sm" data-ai="'+r.i+'">編輯</button></div></div>';
+  });
+  $('#list').innerHTML='<div class="alist">'+h+'</div>';
+  document.querySelectorAll('#list button[data-ai]').forEach(function(btn){btn.onclick=function(){openAnn(S.anns[+btn.dataset.ai])}});
+}
 </script>
 </body>
 </html>
