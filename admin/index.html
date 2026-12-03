@@ -602,7 +602,9 @@ async function gh(path,opts){
   opts=opts||{};
   var headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+S.token};
   if(opts.body) headers['Content-Type']='application/json';
-  var r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{method:opts.method||'GET',headers:headers,body:opts.body});
+  var r;
+  try{ r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{method:opts.method||'GET',headers:headers,body:opts.body}); }
+  catch(e){ throw new Error('無法連線到 GitHub，請確認網路連線（'+(e&&e.message?e.message:'未知錯誤')+'）'); }
   if(r.status===404&&opts.allow404) return null;
   if(!r.ok){var m='';try{m=(await r.json()).message}catch(e){}throw new Error('GitHub '+r.status+'：'+m)}
   if(r.status===204) return null;
@@ -949,8 +951,16 @@ async function login(){
   setBusy(false);
 }
 async function start(){
+  show('v-list');
   msg('讀取文章中…');
-  await loadArticles();renderList();show('v-list');msg('');
+  try{
+    await loadArticles();
+    renderList();
+    msg('');
+  }catch(e){
+    console.error(e);
+    msg('讀取文章失敗：'+(e&&e.message?e.message:String(e))+'（可按重新整理再試）',true);
+  }
 }
 function logout(){
   S.token='';localStorage.removeItem('fx_admin_token');sessionStorage.removeItem('fx_admin_token');
