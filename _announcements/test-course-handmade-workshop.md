@@ -2,6 +2,7 @@
 title: "【測試】手作製香 DIY 體驗課程"
 title_en: "[Test] Handmade Incense DIY Workshop"
 category: "課程"
+subcategory: "課程製作"
 start: 2026-12-12
 start_time: "14:00"
 end: 2026-12-12
