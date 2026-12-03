@@ -55,8 +55,18 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 .preview figcaption{color:#9db0a3;font-size:13px;text-align:center}
 .imgmenu{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#102a1f;border:1px solid #a98536;padding:12px;z-index:50;width:min(360px,92vw);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .imgmenu button{text-align:left}
-.mtab{flex:1}
-.mtab.on{background:#a98536;color:#102a1f;font-weight:600}
+.seg{display:flex;border:1px solid #a98536;border-radius:6px;overflow:hidden;margin-top:14px}
+.seg button{flex:1;border:0;border-radius:0;background:transparent;height:42px;font-size:15px}
+.seg button.on{background:#a98536;color:#102a1f;font-weight:600}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
+.bar button{height:40px;padding:0 16px;border-radius:6px;font-size:15px}
+.bar .row{gap:10px}
+button{border-radius:6px}
+.alist{border:1px solid #33523f;border-radius:6px;overflow:hidden;margin-top:6px;background:#1e3f33}
+.arow{padding:14px 16px;min-height:64px}
+.abtns button{height:32px;min-width:78px;border-radius:6px;font-size:13px;padding:0 12px}
+.atitle{font-size:15px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;border:1px solid #a98536;color:#d6b258;padding:1px 7px;border-radius:3px;margin-right:8px;vertical-align:1px}
 .alist{border:1px solid #33523f;border-radius:4px;overflow:hidden;margin-top:12px}
 .arow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #33523f;background:#1e3f33}
 .arow:last-child{border-bottom:0}
@@ -92,8 +102,8 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 </div>
 </section>
 <section id="v-list" hidden>
-<div class="row"><button class="mtab on" data-m="post">文章</button><button class="mtab" data-m="ann">訊息公告</button></div>
-<div class="row" style="margin-top:8px"><button class="primary" id="b-new">＋ 新增文章</button><button id="b-refresh">重新整理</button></div>
+<div class="seg"><button class="mtab on" data-m="post">文章</button><button class="mtab" data-m="ann">訊息公告</button></div>
+<div class="bar"><button class="primary" id="b-new">＋ 新增文章</button><button id="b-refresh">重新整理</button></div>
 <div id="list"></div>
 </section>
 <section id="v-edit" hidden>
@@ -152,23 +162,26 @@ label input,label textarea,label select{margin-top:4px;color:#efe6d0}
 </div>
 </section>
 <section id="v-ann" hidden>
-<div class="row"><button id="an-back">← 返回列表</button><span class="hint" id="an-state"></span></div>
+<div class="bar"><button id="an-back">← 返回列表</button><span class="hint" id="an-state"></span></div>
 <div class="card">
 <div class="row"><label style="flex:1">分類<select id="an-cat"><option value="課程">課程</option><option value="活動">活動</option></select></label><label style="flex:1">網址代碼（英文小寫）<input id="an-slug"></label></div>
-<div class="row"><label style="flex:1">開始日期<input type="date" id="an-start"></label><label style="flex:1">結束日期（可空白）<input type="date" id="an-end"></label></div>
+<div class="row"><label style="flex:2">開始日期<input type="date" id="an-start"></label><label style="flex:1">開始時間<input type="time" id="an-start-time" value="10:00"></label></div>
+<div class="row"><label style="flex:2">結束日期（可空白）<input type="date" id="an-end"></label><label style="flex:1">結束時間<input type="time" id="an-end-time"></label></div>
 <label>地點（Google 地圖搜尋字，例：臺北西門紅樓）<input id="an-place"></label>
+<label>報名表單網址（可空白；建議用 Google 表單，會顯示「立即報名」按鈕）<input id="an-form" placeholder="https://forms.gle/..."></label>
 <label>詳情連結（可空白，需以 https:// 開頭）<input id="an-link"></label>
+<label>封面圖片（可空白，建議 16:9）<input type="file" id="an-image" accept="image/*"></label>
+<img id="an-img-prev" class="prev" alt="" hidden>
 </div>
 <div class="card">
 <label>標題<input id="an-title"></label>
-<label>描述<textarea id="an-desc" rows="4"></textarea></label>
+<label>內文（可換行；報名資訊、注意事項都寫在這裡）<textarea id="an-desc" rows="8"></textarea></label>
 </div>
 <div class="card">
 <label>English title<input id="an-title-en"></label>
-<label>English description<textarea id="an-desc-en" rows="4"></textarea></label>
+<label>English content (line breaks are kept)<textarea id="an-desc-en" rows="8"></textarea></label>
 </div>
-<div class="actions"><button id="an-del" class="danger" hidden>刪除公告</button><button id="an-cancel">取消</button><button class="primary" id="an-save">儲存公告</button></div>
-</section>
+<div class="bar"><button id="an-del" class="danger" hidden>刪除公告</button><span></span><div class="row" style="flex:none"><button id="an-cancel">取消</button><button class="primary" id="an-save">儲存公告</button></div></div>
 </main>
 <script>
 /*TESTABLE*/
@@ -665,18 +678,24 @@ function renderAnnList(){
   if(!S.anns.length) h='<p class="hint">還沒有公告。</p>';
   S.anns.forEach(function(a,i){
     var v=a.vals;
-    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+esc(v.title||a.slug)+'</div><small>'+esc(v.start||'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div><div class="abtns"><button class="sm" data-ai="'+i+'">編輯</button></div></div>';
+    h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+esc(v.title||a.slug)+'</div><small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div><div class="abtns"><button class="sm" data-ai="'+i+'">編輯</button></div></div>';
   });
   $('#list').innerHTML='<div class="alist">'+h+'</div>';
   document.querySelectorAll('#list button[data-ai]').forEach(function(b){b.onclick=function(){openAnn(S.anns[+b.dataset.ai])}});
 }
 function fillAnn(v){
-  $('#an-cat').value=v.category||'活動';$('#an-start').value=v.start||today();$('#an-end').value=v.end||'';
-  $('#an-slug').value=v.slug||'';$('#an-place').value=v.place||'';$('#an-link').value=v.link||'';
+  $('#an-cat').value=v.category||'活動';
+  $('#an-start').value=v.start||today();$('#an-start-time').value=v.start_time||'';
+  $('#an-end').value=v.end||'';$('#an-end-time').value=v.end_time||'';
+  $('#an-slug').value=v.slug||'';$('#an-place').value=v.place||'';
+  $('#an-form').value=v.form||'';$('#an-link').value=v.link||'';
   $('#an-title').value=v.title||'';$('#an-desc').value=v.description||'';
   $('#an-title-en').value=v.title_en||'';$('#an-desc-en').value=v.description_en||'';
+  $('#an-image').value='';
+  if(v.image){$('#an-img-prev').src=rawUrl(String(v.image).replace(/^\//,''));$('#an-img-prev').hidden=false}
+  else{$('#an-img-prev').hidden=true}
 }
-function openNewAnn(){S.annCur=null;fillAnn({category:'活動'});$('#an-state').textContent='新公告';$('#an-del').hidden=true;show('v-ann')}
+function openNewAnn(){S.annCur=null;fillAnn({category:'活動',start_time:'10:00'});$('#an-state').textContent='新公告';$('#an-del').hidden=true;show('v-ann')}
 function openAnn(a){S.annCur=a;fillAnn(Object.assign({slug:a.slug},a.vals));$('#an-state').textContent='編輯：'+a.slug;$('#an-del').hidden=false;show('v-ann')}
 function buildAnnMd(v){
   var L=['---'];
@@ -684,25 +703,42 @@ function buildAnnMd(v){
   if(v.title_en) L.push('title_en: '+JSON.stringify(v.title_en));
   L.push('category: '+JSON.stringify(v.category));
   L.push('start: '+v.start);
+  if(v.start_time) L.push('start_time: '+JSON.stringify(v.start_time));
   if(v.end) L.push('end: '+v.end);
+  if(v.end_time) L.push('end_time: '+JSON.stringify(v.end_time));
   if(v.place) L.push('place: '+JSON.stringify(v.place));
+  if(v.form) L.push('form: '+JSON.stringify(v.form));
   if(v.link) L.push('link: '+JSON.stringify(v.link));
+  if(v.image) L.push('image: '+JSON.stringify(v.image));
   L.push('description: '+JSON.stringify(v.description));
   if(v.description_en) L.push('description_en: '+JSON.stringify(v.description_en));
   L.push('---','');
   return L.join('\n')+'\n';
 }
 async function saveAnn(){
-  var v={category:$('#an-cat').value,start:$('#an-start').value,end:$('#an-end').value,slug:$('#an-slug').value.trim(),place:$('#an-place').value.trim(),link:$('#an-link').value.trim(),title:$('#an-title').value.trim(),description:$('#an-desc').value.trim(),title_en:$('#an-title-en').value.trim(),description_en:$('#an-desc-en').value.trim()};
+  var v={category:$('#an-cat').value,start:$('#an-start').value,start_time:$('#an-start-time').value,end:$('#an-end').value,end_time:$('#an-end-time').value,
+    slug:$('#an-slug').value.trim(),place:$('#an-place').value.trim(),form:$('#an-form').value.trim(),link:$('#an-link').value.trim(),
+    title:$('#an-title').value.trim(),description:$('#an-desc').value.replace(/\s+$/,''),title_en:$('#an-title-en').value.trim(),description_en:$('#an-desc-en').value.replace(/\s+$/,'')};
+  var imgFile=$('#an-image').files[0]||null;
   if(!validSlug(v.slug)){msg('網址代碼格式錯誤（英文小寫與連字號）',true);return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(v.start)){msg('請選擇開始日期',true);return}
+  if(v.start_time&&!/^\d{2}:\d{2}$/.test(v.start_time)){msg('開始時間格式錯誤',true);return}
   if(v.end&&!/^\d{4}-\d{2}-\d{2}$/.test(v.end)){msg('結束日期格式錯誤',true);return}
-  if(!v.title||!v.description){msg('請填寫標題與描述',true);return}
+  if(v.end&&v.end<v.start){msg('結束日期不能早於開始日期',true);return}
+  if(!v.title||!v.description.trim()){msg('請填寫標題與內文',true);return}
+  if(v.form&&!/^https?:\/\//.test(v.form)){msg('報名表單網址需以 https:// 開頭',true);return}
   if(v.link&&!/^https?:\/\//.test(v.link)){msg('詳情連結需以 https:// 開頭',true);return}
   var path='_announcements/'+v.slug+'.md';
+  var cur=S.annCur;
+  v.image=(cur&&cur.vals&&cur.vals.image)||'';
   setBusy(true);
   try{
-    var cur=S.annCur;
+    if(imgFile){
+      var ip='images/announcements/'+v.slug+'.jpg';
+      msg('上傳圖片中…');
+      await uploadImage(ip,imgFile,1200,0.85,'admin: announcement image '+v.slug);
+      v.image='/'+ip;
+    }
     var sha=(cur&&cur.path===path)?cur.sha:await getSha(path);
     await putFile(path,utf8b64(buildAnnMd(v)),'admin: announcement '+v.slug,sha||undefined);
     if(cur&&cur.path&&cur.path!==path) await delFile(cur.path,cur.sha,'admin: rename announcement');
@@ -925,6 +961,7 @@ document.addEventListener('DOMContentLoaded',function(){
   $('#an-back').onclick=function(){show('v-list')};
   $('#an-cancel').onclick=function(){show('v-list')};
   $('#an-save').onclick=saveAnn;
+  $('#an-image').onchange=function(){var f=this.files[0];if(f){$('#an-img-prev').src=URL.createObjectURL(f);$('#an-img-prev').hidden=false}};
   $('#an-del').onclick=deleteAnn;
   $('#b-refresh').onclick=async function(){setBusy(true);try{await loadArticles();renderList();msg('已更新')}catch(e){msg(e.message,true)}setBusy(false)};
   $('#b-back').onclick=async function(){show('v-list');msg('')};
