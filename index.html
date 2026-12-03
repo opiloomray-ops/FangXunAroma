@@ -307,6 +307,19 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .ann-sum .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ann-empty{color:#9db0a3;font-size:14px;margin-top:1em}
 @media(max-width:420px){.ann-card{grid-template-columns:56px 1fr;gap:14px;padding:18px 10px;margin:0 -10px}.ann-date b{font-size:32px}.ann-t{font-size:16px}}
+
+.ann-more-row{display:flex;justify-content:flex-end;margin-top:14px}
+.ann-more{background:none;border:0;padding:6px 2px;color:#d6b258;font:inherit;letter-spacing:.16em;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border-bottom:1px solid rgba(214,178,88,.35);transition:border-color .3s,color .3s}
+.ann-more i{font-style:normal;font-size:18px;line-height:1;transition:transform .3s}
+.ann-more:hover{color:#f6e3a1;border-color:#f6e3a1}
+.ann-more:hover i{transform:translateX(4px)}
+/* contact: Instagram card, solid so decoration never overlaps it */
+.igc{position:relative;z-index:3;background:linear-gradient(135deg,#23493c 0%,#193a2d 100%);border:1px solid rgba(214,178,88,.45);border-radius:10px;box-shadow:0 14px 34px rgba(6,20,14,.45);padding:18px 22px;gap:18px;max-width:460px;margin-top:1.6em;transition:border-color .3s}
+.igc:hover{border-color:#d6b258}
+.igi{width:54px;height:54px;border-radius:50%;background:rgba(214,178,88,.12);border:1px solid rgba(214,178,88,.55);color:#e8cf86}
+.igt b{font-size:17px;letter-spacing:.08em;color:#efe6d0}
+.igt small{color:#d6b258;font-size:13px;letter-spacing:.06em}
+.igc .ar{color:#d6b258;font-size:24px}
 </style>
 </head>
 <body class="ng">
@@ -364,8 +377,8 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 
 <section id="diy" class="dc"><i class="dco sm2"></i><div class="w">
 <div class="kk rv"><span class="lat">05</span><span class="zh">課程</span><span class="en">WORKSHOP</span></div>
-<h2 class="g rv one"><span class="zh">課程｜親手製一份香氣</span><span class="en">Workshop | Make a scent of your own</span></h2>
-<p class="rv"><span class="zh">手作製香 DIY 體驗，親手製作一份專屬自己的禮物。預約請透過 Instagram 私訊我們。</span><span class="en">A hands-on incense-making DIY session: make a gift that is yours alone. Message us on Instagram to book.</span></p>
+<h2 class="g rv one"><span class="zh">體驗｜親手製一份香氣</span><span class="en">Workshop | Make a scent of your own</span></h2>
+<p class="rv"><span class="zh">手作製香 DIY 課程體驗，親手製作一份專屬自己或他人的禮物。預約請透過 Instagram 私訊我們。</span><span class="en">A hands-on incense-making DIY workshop, where you make a gift for yourself or someone you love. Message us on Instagram to book.</span></p>
 
 {% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign items = site.announcements | where: "category", "課程" | sort: "start" | reverse %}
@@ -385,7 +398,7 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 {% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
 </ul>
 {% if shown == 0 %}<p class="ann-empty"><span class="zh">目前暫無公告，歡迎追蹤 Instagram 掌握最新消息。</span><span class="en">No announcements at the moment. Follow us on Instagram for the latest news.</span></p>{% endif %}
-{% if items.size > 3 %}<button type="button" class="ann-more" data-open="annm-c"><span class="zh">更多資訊 ›</span><span class="en">More ›</span></button>
+{% if items.size > 3 %}<div class="ann-more-row"><button type="button" class="ann-more" data-open="annm-c"><span class="zh">更多資訊</span><span class="en">More</span><i aria-hidden="true">›</i></button></div>
 <div id="annm-c" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">課程資訊</span><span class="en">Courses</span></h3><ul class="ann-list">
 {% for a in items %}
 <li class="ann-card" data-open="ann-{{ a.slug }}">
@@ -404,8 +417,8 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 
 <section id="events" class="dc"><i class="dco lf2"></i><div class="w">
 <div class="kk rv"><span class="lat">06</span><span class="zh">活動</span><span class="en">EVENTS</span></div>
-<h2 class="g rv"><span class="zh">市集與品牌活動</span><span class="en">Markets and events</span></h2>
-<p class="rv"><span class="zh">芳巽堂參與的市集與品牌自辦活動資訊，歡迎點選項目查看詳細內容。更多近期活動公告與最新品牌動態，歡迎追蹤 Instagram，掌握第一手消息。</span><span class="en">Markets FangXun joins and events we host: tap an item for details. For upcoming announcements and the latest news, follow us on Instagram.</span></p>
+<h2 class="g rv"><span class="zh">偶遇｜市集與品牌活動</span><span class="en">Markets and events</span></h2>
+<p class="rv"><span class="zh">市集出攤與品牌所辦活動資訊，掌握第一手消息，美好香氛不錯過。</span><span class="en">Market booths and events hosted by FangXun. Stay up to date with the latest news, and don't miss our fragrances.</span></p>
 <h3 class="g evh rv"><span class="zh">現正進行活動</span><span class="en">Current events</span></h3>
 <div id="evup" class="rv">
 {% assign today = site.time | date: "%Y-%m-%d" %}
@@ -426,7 +439,7 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 {% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
 </ul>
 {% if shown == 0 %}<p class="ann-empty"><span class="zh">目前暫無公告，歡迎追蹤 Instagram 掌握最新消息。</span><span class="en">No announcements at the moment. Follow us on Instagram for the latest news.</span></p>{% endif %}
-{% if items.size > 3 %}<button type="button" class="ann-more" data-open="annm-a"><span class="zh">更多資訊 ›</span><span class="en">More ›</span></button>
+{% if items.size > 3 %}<div class="ann-more-row"><button type="button" class="ann-more" data-open="annm-a"><span class="zh">更多資訊</span><span class="en">More</span><i aria-hidden="true">›</i></button></div>
 <div id="annm-a" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">活動資訊</span><span class="en">Events</span></h3><ul class="ann-list">
 {% for a in items %}
 <li class="ann-card" data-open="ann-{{ a.slug }}">
