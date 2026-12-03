@@ -701,8 +701,8 @@ function fillAnn(v){
   if(v.image){$('#an-img-prev').src=rawUrl(String(v.image).replace(/^\//,''));$('#an-img-prev').hidden=false}
   else{$('#an-img-prev').hidden=true}
 }
-function openNewAnn(){S.annCur=null;fillAnn({category:'活動',start_time:'10:00'});$('#an-state').textContent='新公告';$('#an-del').hidden=true;show('v-ann')}
-function openAnn(a){S.annCur=a;fillAnn(Object.assign({slug:a.slug},a.vals));$('#an-state').textContent='編輯：'+a.slug;$('#an-del').hidden=false;show('v-ann')}
+function openNewAnn(){ANN_CARRY='';S.annCur=null;fillAnn({category:'活動',start_time:'10:00'});$('#an-state').textContent='新公告';$('#an-del').hidden=true;show('v-ann')}
+function openAnn(a){ANN_CARRY='';S.annCur=a;fillAnn(Object.assign({slug:a.slug},a.vals));$('#an-state').textContent='編輯：'+a.slug;$('#an-del').hidden=false;show('v-ann')}
 function buildAnnMd(v){
   var L=['---'];
   L.push('title: '+JSON.stringify(v.title));
@@ -737,7 +737,7 @@ async function saveAnn(){
   if(v.link&&!/^https?:\/\//.test(v.link)){msg('詳情連結需以 https:// 開頭',true);return}
   var path='_announcements/'+v.slug+'.md';
   var cur=S.annCur;
-  v.image=(cur&&cur.vals&&cur.vals.image)||'';
+  v.image=(cur&&cur.vals&&cur.vals.image)||ANN_CARRY||'';
   setBusy(true);
   try{
     if(imgFile){
@@ -1048,8 +1048,8 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 var POST_SUBS=['全部','初選指南','香味故事','氣味圖鑑','手作日常'];
-var ANN_SUBS=['全部','課程製作','市集','品牌活動'];
-var SUB_OPTS={'課程':['課程製作'],'活動':['市集','品牌活動']};
+var ANN_SUBS=['全部','課程製作','市集出攤','品牌活動'];
+var SUB_OPTS={'課程':['課程製作'],'活動':['市集出攤','品牌活動']};
 function fillSubOpts(cat,val){
   var o=SUB_OPTS[cat]||[];
   $('#an-sub').innerHTML=o.map(function(x){return '<option value="'+x+'">'+x+'</option>'}).join('');
@@ -1089,10 +1089,22 @@ function renderAnnList(){
     var v=r.a.vals;
     h+='<div class="arow"><div class="ainfo"><div class="atitle"><span class="tag">'+esc(v.category||'')+'</span>'+(v.subcategory?'<span class="tag">'+esc(v.subcategory)+'</span>':'')+esc(v.title||r.a.slug)+'</div>'
       +'<small>'+esc(v.start||'')+(v.start_time?' '+esc(v.start_time):'')+(v.end?' – '+esc(v.end):'')+'　'+esc(v.place||'')+'</small></div>'
-      +'<div class="abtns"><button class="sm" data-ai="'+r.i+'">編輯</button></div></div>';
+      +'<div class="abtns"><button class="sm" data-ac="'+r.i+'">複製</button><button class="sm" data-ai="'+r.i+'">編輯</button></div></div>';
   });
   $('#list').innerHTML='<div class="alist">'+h+'</div>';
   document.querySelectorAll('#list button[data-ai]').forEach(function(btn){btn.onclick=function(){openAnn(S.anns[+btn.dataset.ai])}});
+  document.querySelectorAll('#list button[data-ac]').forEach(function(btn){btn.onclick=function(){copyAnn(S.anns[+btn.dataset.ac])}});
+}
+
+var ANN_CARRY='';
+function copyAnn(a){
+  ANN_CARRY=a.vals.image||'';
+  S.annCur=null;
+  var v=Object.assign({},a.vals,{slug:a.slug+'-copy'});
+  fillAnn(v);
+  $('#an-state').textContent='複製自：'+a.slug+'（請修改網址代碼與日期後儲存）';
+  $('#an-del').hidden=true;
+  show('v-ann');
 }
 </script>
 </body>
