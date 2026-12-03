@@ -232,6 +232,19 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .jmt{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.1em;margin:0 0 .6em}
 .jm .jn-more{margin-top:1.4em}
 .jm .jn-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px;border:1px solid rgba(169,133,54,.4)}
+.ann-list{list-style:none;padding:0;margin:0}
+.ann-i{border-top:1px solid rgba(169,133,54,.35);padding:16px 0}
+.ann-t{font:600 18px/1.5 "Noto Serif TC",serif;letter-spacing:.06em;color:#efe6d0}
+.ann-m{color:#9db0a3;font-size:13px;letter-spacing:.08em;margin:.3em 0 .6em}
+.ann-d{color:var(--mut);font-size:14.5px;line-height:1.8;margin:.4em 0 .6em}
+.ann-map{width:100%;height:150px;border:1px solid rgba(169,133,54,.4);display:block;margin:.6em 0}
+.ann-go{display:inline-block;color:#d6b258;font-size:13px;letter-spacing:.1em;margin-right:16px;text-decoration:none}
+.ann-empty{color:#9db0a3;font-size:14px;margin-top:1em}
+.ann-more{margin-top:14px;background:none;border:1px solid #a98536;color:#d6b258;padding:9px 18px;letter-spacing:.15em;font:inherit;cursor:pointer}
+.annm{position:fixed;inset:0;z-index:70;background:rgba(6,18,12,.72);display:flex;align-items:flex-end;justify-content:center}
+.annm[hidden]{display:none!important}
+.annm-s{position:relative;background:#1e3f33;border:1px solid #a98536;width:min(560px,100%);max-height:85vh;overflow:auto;padding:28px 22px calc(26px + env(safe-area-inset-bottom,0px))}
+.annm-x{position:absolute;top:6px;right:12px;background:none;border:0;color:#d6b258;font-size:30px;cursor:pointer;padding:4px 8px}
 </style>
 </head>
 <body class="ng">
@@ -291,6 +304,45 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <div class="kk rv"><span class="lat">05</span><span class="zh">課程</span><span class="en">WORKSHOP</span></div>
 <h2 class="g rv one"><span class="zh">課程｜親手製一份香氣</span><span class="en">Workshop | Make a scent of your own</span></h2>
 <p class="rv"><span class="zh">手作製香 DIY 體驗，親手製作一份專屬自己的禮物。預約請透過 Instagram 私訊我們。</span><span class="en">A hands-on incense-making DIY session: make a gift that is yours alone. Message us on Instagram to book.</span></p>
+
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign items = site.announcements | where: "category", "活動" | sort: "start" | reverse %}
+{% assign shown = 0 %}
+<ul class="ann-list">
+{% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
+<li class="ann-i">
+<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
+{% if a.place %}<iframe class="ann-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>
+<a class="ann-go" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener">在 Google 地圖開啟</a>{% endif %}
+{% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
+</li>
+{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
+</ul>
+{% if shown == 0 %}<p class="ann-empty"><span class="zh">目前暫無公告，歡迎追蹤 Instagram 掌握最新消息。</span><span class="en">No announcements at the moment. Follow us on Instagram for the latest news.</span></p>{% endif %}
+{% if items.size > 3 %}<button type="button" class="ann-more" data-open="annm-a"><span class="zh">更多資訊 ›</span><span class="en">More ›</span></button>
+<div id="annm-a" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">活動資訊</span><span class="en">Events</span></h3><ul class="ann-list">
+{% for a in items %}
+<li class="ann-i">
+<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
+{% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
+</li>
+{% endfor %}
+</ul></div></div>{% endif %}
+{% if items.size > 3 %}<button type="button" class="ann-more" data-open="annm-c"><span class="zh">更多資訊 ›</span><span class="en">More ›</span></button>
+<div id="annm-c" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">課程資訊</span><span class="en">Courses</span></h3><ul class="ann-list">
+{% for a in items %}
+<li class="ann-i">
+<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
+{% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
+</li>
+{% endfor %}
+</ul></div></div>{% endif %}
 </div></section>
 
 <section id="events" class="dc"><i class="dco lf2"></i><div class="w">
@@ -298,7 +350,24 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <h2 class="g rv"><span class="zh">市集與品牌活動</span><span class="en">Markets and events</span></h2>
 <p class="rv"><span class="zh">芳巽堂參與的市集與品牌自辦活動資訊，歡迎點選項目查看詳細內容。更多近期活動公告與最新品牌動態，歡迎追蹤 Instagram，掌握第一手消息。</span><span class="en">Markets FangXun joins and events we host: tap an item for details. For upcoming announcements and the latest news, follow us on Instagram.</span></p>
 <h3 class="g evh rv"><span class="zh">現正進行活動</span><span class="en">Current events</span></h3>
-<div id="evup" class="rv"></div>
+<div id="evup" class="rv">
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign items = site.announcements | where: "category", "活動" | sort: "start" | reverse %}
+{% assign shown = 0 %}
+<ul class="ann-list">
+{% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
+<li class="ann-i">
+<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
+{% if a.place %}<iframe class="ann-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>
+<a class="ann-go" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener">在 Google 地圖開啟</a>{% endif %}
+{% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
+</li>
+{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
+</ul>
+{% if shown == 0 %}<p class="ann-empty"><span class="zh">目前暫無公告，歡迎追蹤 Instagram 掌握最新消息。</span><span class="en">No announcements at the moment. Follow us on Instagram for the latest news.</span></p>{% endif %}
+</div>
 
 </div></section>
 
@@ -384,9 +453,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function chip(x){var y=TY[x.ty]||TY.event,td=ymd(new Date()),st=x.d&&x.d>td?['即將開始','Upcoming']:['進行中','Now on'];return '<span class="ch">'+t2(y[0],y[1])+'</span> <span class="ch" style="color:#f6e3a1;border-color:#d6b258">'+t2(st[0],st[1])+'</span>'}
 function evRow(x,i,l){var d=x.d?x.d.split('-'):null;return '<li><button class="it ev" data-l="'+l+'" data-i="'+i+'"><span class="no lat">'+(d?d[1]+'.'+d[2]+'<small>'+esc(d[0])+'</small>':'—')+'</span><span class="mid"><span class="nm">'+t2(esc(x.t),esc(x.te||x.t))+'</span>'+(x.p?'<span class="e">'+t2(esc(x.p),esc(x.pe||x.p))+'</span>':'')+'<span class="tg">'+chip(x)+'</span></span><span class="ar" aria-hidden="true">›</span></button></li>'}
-function renderEv(){var td=ymd(new Date());EUP=[];EV.forEach(function(x){var e=x.e||x.d;if(!x.past&&e&&e>=td)EUP.push(x)});
-EUP.sort(function(a,b){return a.d<b.d?-1:1});
-document.getElementById('evup').innerHTML=EUP.length?'<ul style="list-style:none;padding:0">'+EUP.map(function(x,i){return evRow(x,i,'u')}).join('')+'</ul>':'<p class="note">'+t2('目前暫無進行中的活動。','No events at the moment.')+'</p>'}
+function renderEv(){return}
 function openEv(l,i){var x=(l=='u'?EUP:EPA)[i],ds=x.d?(x.e&&x.e!=x.d?x.d+' – '+x.e:x.d):'';
 mo.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(x.t)+'"><button class="x" aria-label="Close">×</button><div class="mn lat">'+chip(x)+(ds?' <span style="margin-left:8px">'+esc(ds)+'</span>':'')+'</div><h3 class="mt g" style="font-size:26px;letter-spacing:.12em;margin-top:.5em">'+t2(esc(x.t),esc(x.te||x.t))+'</h3>'+(x.p?'<div class="me">'+t2(esc(x.p),esc(x.pe||x.p))+'</div>':'')+(x.n?'<p style="color:var(--ink)">'+t2(esc(x.n),esc(x.ne||x.n))+'</p>':'')+(x.l&&/^https?:\/\//.test(x.l)?'<a class="bt" href="'+esc(x.l)+'" target="_blank" rel="noopener">'+t2('了解更多','Learn more')+'</a>':'')+'<p class="mf">'+t2('最新活動消息請見 Instagram。','Follow us on Instagram for the latest news.')+'</p></div>';
 lastF=document.activeElement;mo.classList.add('open');document.body.style.overflow='hidden';mo.querySelector('.x').focus()}
@@ -452,5 +519,15 @@ addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains
 </div>
 </div>
 </div>
+<script>
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var o=t.closest?t.closest('[data-open]'):null;
+  if(o){var m=document.getElementById(o.getAttribute('data-open'));if(m){m.hidden=false;document.body.style.overflow='hidden';}return;}
+  var c=t.closest?t.closest('[data-close]'):null;
+  if(c||(t.classList&&t.classList.contains('annm'))){document.querySelectorAll('.annm').forEach(function(x){x.hidden=true});document.body.style.overflow='';}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.annm').forEach(function(x){x.hidden=true});document.body.style.overflow='';}});
+</script>
 </body>
 </html>
