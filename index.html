@@ -270,6 +270,43 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .ann-side{flex:0 0 156px}
 .ann-mini{width:156px;height:118px;border:1px solid rgba(169,133,54,.4);display:block}
 @media(max-width:420px){.ann-side{flex-basis:124px}.ann-mini{width:124px;height:96px}}
+
+.ann-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ann-card{position:relative;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(44,88,68,.42),rgba(20,46,34,.7));border:1px solid rgba(169,133,54,.35);border-radius:8px;padding:14px 14px 14px 12px;cursor:pointer;transition:border-color .3s,transform .3s,box-shadow .3s}
+.ann-card:hover{border-color:#d6b258;transform:translateY(-2px);box-shadow:0 10px 28px rgba(6,18,12,.45)}
+.ann-date{flex:0 0 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid rgba(169,133,54,.35);padding:4px 10px 4px 0;align-self:stretch}
+.ann-date b{font:600 32px/1 "Cormorant Garamond",Georgia,serif;color:#f6e3a1}
+.ann-date span{font-size:12px;letter-spacing:.14em;color:#9db0a3;margin-top:6px}
+.ann-info{flex:1;min-width:0}
+.ann-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ann-k{font-size:11px;letter-spacing:.12em;color:#183629;background:#d6b258;padding:2px 9px;border-radius:999px;line-height:1.6}
+.ann-time{font-size:12px;color:#9db0a3;letter-spacing:.06em}
+.ann-t{font:600 17px/1.5 "Noto Serif TC",serif;color:#efe6d0;margin:6px 0 2px;letter-spacing:.03em}
+.ann-loc{display:flex;align-items:center;gap:6px;color:#d6b258;font-size:13px;letter-spacing:.04em;margin-top:2px}
+.ann-loc .pin{flex:none}
+.ann-sum{color:var(--mut);font-size:13px;line-height:1.7;margin:6px 0 0}
+.ann-sum .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann-arrow{flex:none;color:#d6b258;font-size:24px;line-height:1;opacity:.6;transition:opacity .3s,transform .3s}
+.ann-card:hover .ann-arrow{opacity:1;transform:translateX(3px)}
+@media(max-width:420px){.ann-date{flex-basis:50px}.ann-date b{font-size:26px}.ann-t{font-size:15px}}
+
+.ann-list{list-style:none;padding:0;margin:0}
+.ann-card{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start;padding:20px 14px;margin:0 -14px;border-top:1px solid rgba(169,133,54,.3);cursor:pointer;border-radius:6px;transition:background .3s}
+.ann-card:first-child{border-top:0}
+.ann-card:hover{background:rgba(214,178,88,.06)}
+.ann-date{text-align:center;border-right:1px solid rgba(169,133,54,.35);padding-right:14px;min-height:64px}
+.ann-date b{display:block;font:300 40px/1 "Cormorant Garamond",Georgia,serif;color:#e8cf86}
+.ann-date span{display:block;font-size:12px;letter-spacing:.14em;color:#9db0a3;margin-top:6px}
+.ann-k{display:inline-block;font-size:11px;letter-spacing:.18em;color:#0f2a1f;background:#d6b258;padding:2px 9px;border-radius:20px}
+.ann-t{font:600 18px/1.45 "Noto Serif TC",serif;letter-spacing:.05em;color:#efe6d0;margin:9px 0 4px}
+.ann-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;color:#9db0a3;font-size:13px;letter-spacing:.05em}
+.ann-place{display:inline-flex;align-items:center;gap:6px;color:#d6b258;text-decoration:none;border-bottom:1px dotted rgba(214,178,88,.55);padding-bottom:1px}
+.ann-place svg{width:15px;height:15px;flex:none}
+.ann-place:hover{color:#f6e3a1}
+.ann-sum{color:var(--mut);font-size:14px;line-height:1.75;margin:10px 0 0}
+.ann-sum .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann-empty{color:#9db0a3;font-size:14px;margin-top:1em}
+@media(max-width:420px){.ann-card{grid-template-columns:56px 1fr;gap:14px;padding:18px 10px;margin:0 -10px}.ann-date b{font-size:32px}.ann-t{font-size:16px}}
 </style>
 </head>
 <body class="ng">
@@ -337,13 +374,13 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 {% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
 <li class="ann-card" data-open="ann-{{ a.slug }}">
 {% assign dl = a.description | split: "\n" %}{% assign dle = a.description_en | default: a.description | split: "\n" %}
+<div class="ann-date"><b>{{ a.start | date: "%d" }}</b><span class="zh">{{ a.start | date: "%m" }}月</span><span class="en">{{ a.start | date: "%b" }}</span></div>
 <div class="ann-info">
 <div class="ann-k">{{ a.subcategory }}</div>
 <div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<div class="ann-meta">{% if a.start_time %}<span class="ann-time">{{ a.start_time }}</span>{% endif %}{% if a.place %}<a class="ann-place" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>{{ a.place }}</span></a>{% endif %}</div>
 <p class="ann-sum"><span class="zh"><span class="ln">{{ dl[0] }}</span><span class="ln">{{ dl[1] }}</span></span><span class="en"><span class="ln">{{ dle[0] }}</span><span class="ln">{{ dle[1] }}</span></span></p>
 </div>
-<div class="ann-side">{% if a.place %}<iframe class="ann-mini" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>{% endif %}</div>
 </li>
 {% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
 </ul>
@@ -353,13 +390,13 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 {% for a in items %}
 <li class="ann-card" data-open="ann-{{ a.slug }}">
 {% assign dl = a.description | split: "\n" %}{% assign dle = a.description_en | default: a.description | split: "\n" %}
+<div class="ann-date"><b>{{ a.start | date: "%d" }}</b><span class="zh">{{ a.start | date: "%m" }}月</span><span class="en">{{ a.start | date: "%b" }}</span></div>
 <div class="ann-info">
 <div class="ann-k">{{ a.subcategory }}</div>
 <div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<div class="ann-meta">{% if a.start_time %}<span class="ann-time">{{ a.start_time }}</span>{% endif %}{% if a.place %}<a class="ann-place" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>{{ a.place }}</span></a>{% endif %}</div>
 <p class="ann-sum"><span class="zh"><span class="ln">{{ dl[0] }}</span><span class="ln">{{ dl[1] }}</span></span><span class="en"><span class="ln">{{ dle[0] }}</span><span class="ln">{{ dle[1] }}</span></span></p>
 </div>
-<div class="ann-side">{% if a.place %}<iframe class="ann-mini" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>{% endif %}</div>
 </li>
 {% endfor %}
 </ul></div></div>{% endif %}
@@ -378,13 +415,13 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 {% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
 <li class="ann-card" data-open="ann-{{ a.slug }}">
 {% assign dl = a.description | split: "\n" %}{% assign dle = a.description_en | default: a.description | split: "\n" %}
+<div class="ann-date"><b>{{ a.start | date: "%d" }}</b><span class="zh">{{ a.start | date: "%m" }}月</span><span class="en">{{ a.start | date: "%b" }}</span></div>
 <div class="ann-info">
 <div class="ann-k">{{ a.subcategory }}</div>
 <div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<div class="ann-meta">{% if a.start_time %}<span class="ann-time">{{ a.start_time }}</span>{% endif %}{% if a.place %}<a class="ann-place" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>{{ a.place }}</span></a>{% endif %}</div>
 <p class="ann-sum"><span class="zh"><span class="ln">{{ dl[0] }}</span><span class="ln">{{ dl[1] }}</span></span><span class="en"><span class="ln">{{ dle[0] }}</span><span class="ln">{{ dle[1] }}</span></span></p>
 </div>
-<div class="ann-side">{% if a.place %}<iframe class="ann-mini" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>{% endif %}</div>
 </li>
 {% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
 </ul>
@@ -394,13 +431,13 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 {% for a in items %}
 <li class="ann-card" data-open="ann-{{ a.slug }}">
 {% assign dl = a.description | split: "\n" %}{% assign dle = a.description_en | default: a.description | split: "\n" %}
+<div class="ann-date"><b>{{ a.start | date: "%d" }}</b><span class="zh">{{ a.start | date: "%m" }}月</span><span class="en">{{ a.start | date: "%b" }}</span></div>
 <div class="ann-info">
 <div class="ann-k">{{ a.subcategory }}</div>
 <div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<div class="ann-meta">{% if a.start_time %}<span class="ann-time">{{ a.start_time }}</span>{% endif %}{% if a.place %}<a class="ann-place" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>{{ a.place }}</span></a>{% endif %}</div>
 <p class="ann-sum"><span class="zh"><span class="ln">{{ dl[0] }}</span><span class="ln">{{ dl[1] }}</span></span><span class="en"><span class="ln">{{ dle[0] }}</span><span class="ln">{{ dle[1] }}</span></span></p>
 </div>
-<div class="ann-side">{% if a.place %}<iframe class="ann-mini" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>{% endif %}</div>
 </li>
 {% endfor %}
 </ul></div></div>{% endif %}
@@ -559,6 +596,7 @@ addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains
 <script>
 document.addEventListener('click',function(e){
   var t=e.target;
+  if(t.closest&&t.closest('a')){return;}
   var o=t.closest?t.closest('[data-open]'):null;
   if(o){var m=document.getElementById(o.getAttribute('data-open'));if(m){document.querySelectorAll('.annm').forEach(function(x){x.hidden=true});m.hidden=false;document.body.style.overflow='hidden';}return;}
   var c=t.closest?t.closest('[data-close]'):null;
