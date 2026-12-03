@@ -5,3 +5,6 @@ baseurl: "/FangXunAroma"
 lang: zh-Hant
 plugins:
   - jekyll-sitemap
+collections:
+  announcements:
+    output: false
