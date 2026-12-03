@@ -320,6 +320,18 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .igt b{font-size:17px;letter-spacing:.08em;color:#efe6d0}
 .igt small{color:#d6b258;font-size:13px;letter-spacing:.06em}
 .igc .ar{color:#d6b258;font-size:24px}
+
+.ann-list{display:grid;gap:14px;list-style:none;padding:0;margin:0}
+.ann-card{border:1px solid rgba(169,133,54,.45);border-radius:10px;margin:0;padding:18px 16px;background:linear-gradient(135deg,rgba(35,73,60,.55),rgba(25,58,45,.55))}
+.ann-card:first-child{border-top:1px solid rgba(169,133,54,.45)}
+@media(max-width:420px){.ann-card{margin:0;padding:16px 12px}}
+/* popups: centred, equal margins on every side, above everything, away from the language button */
+.annm{position:fixed;inset:0;z-index:90;background:rgba(6,18,12,.74);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.annm[hidden]{display:none!important}
+.annm-s{position:relative;margin:0;width:min(580px,100%);max-height:calc(100vh - 36px);overflow:auto;border-radius:10px;padding:26px 20px;box-sizing:border-box}
+.annm-wide{width:min(620px,100%)}
+body.modal-open #lang{opacity:0;pointer-events:none}
+#lang{transition:opacity .3s}
 </style>
 </head>
 <body class="ng">
@@ -381,7 +393,7 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <p class="rv"><span class="zh">手作製香 DIY 課程體驗，親手製作一份專屬自己或他人的禮物。預約請透過 Instagram 私訊我們。</span><span class="en">A hands-on incense-making DIY workshop, where you make a gift for yourself or someone you love. Message us on Instagram to book.</span></p>
 
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign items = site.announcements | where: "category", "課程" | sort: "start" | reverse %}
+{% assign items = site.announcements | where: "category", "課程" | sort: "start" %}
 {% assign shown = 0 %}
 <ul class="ann-list">
 {% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
@@ -422,7 +434,7 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <h3 class="g evh rv"><span class="zh">現正進行活動</span><span class="en">Current events</span></h3>
 <div id="evup" class="rv">
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign items = site.announcements | where: "category", "活動" | sort: "start" | reverse %}
+{% assign items = site.announcements | where: "category", "活動" | sort: "start" %}
 {% assign shown = 0 %}
 <ul class="ann-list">
 {% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
@@ -607,15 +619,31 @@ addEventListener('keydown',function(e){if(e.key=='Escape'&&jm.classList.contains
 </div>
 </div>
 <script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.annm').forEach(function(m){document.body.appendChild(m);});
+});
+function annOpen(id){
+  document.querySelectorAll('.annm').forEach(function(x){x.hidden=true;});
+  var m=document.getElementById(id);
+  if(!m) return;
+  m.hidden=false;
+  document.body.style.overflow='hidden';
+  document.body.classList.add('modal-open');
+}
+function annClose(){
+  document.querySelectorAll('.annm').forEach(function(x){x.hidden=true;});
+  document.body.style.overflow='';
+  document.body.classList.remove('modal-open');
+}
 document.addEventListener('click',function(e){
   var t=e.target;
-  if(t.closest&&t.closest('a')){return;}
+  if(t.closest&&t.closest('a')) return;
   var o=t.closest?t.closest('[data-open]'):null;
-  if(o){var m=document.getElementById(o.getAttribute('data-open'));if(m){document.querySelectorAll('.annm').forEach(function(x){x.hidden=true});m.hidden=false;document.body.style.overflow='hidden';}return;}
+  if(o){annOpen(o.getAttribute('data-open'));return;}
   var c=t.closest?t.closest('[data-close]'):null;
-  if(c||(t.classList&&t.classList.contains('annm'))){document.querySelectorAll('.annm').forEach(function(x){x.hidden=true});document.body.style.overflow='';}
+  if(c||(t.classList&&t.classList.contains('annm'))){annClose();}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.annm').forEach(function(x){x.hidden=true});document.body.style.overflow='';}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape') annClose();});
 </script>
 {% for a in site.announcements %}
 <div id="ann-{{ a.slug }}" class="annm" hidden><div class="annm-s annm-wide">
