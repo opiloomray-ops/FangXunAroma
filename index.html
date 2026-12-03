@@ -267,6 +267,9 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 .ann-full{color:#cfd2bf;font-size:15px;line-height:1.9;margin:.6em 0 1em}
 .ann-sum .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ann-card .ann-t{margin-top:0}
+.ann-side{flex:0 0 156px}
+.ann-mini{width:156px;height:118px;border:1px solid rgba(169,133,54,.4);display:block}
+@media(max-width:420px){.ann-side{flex-basis:124px}.ann-mini{width:124px;height:96px}}
 </style>
 </head>
 <body class="ng">
@@ -328,6 +331,47 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 <p class="rv"><span class="zh">手作製香 DIY 體驗，親手製作一份專屬自己的禮物。預約請透過 Instagram 私訊我們。</span><span class="en">A hands-on incense-making DIY session: make a gift that is yours alone. Message us on Instagram to book.</span></p>
 
 {% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign items = site.announcements | where: "category", "課程" | sort: "start" | reverse %}
+{% assign shown = 0 %}
+<ul class="ann-list">
+{% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
+<li class="ann-card" data-open="ann-{{ a.slug }}">
+{% assign dl = a.description | split: "\n" %}{% assign dle = a.description_en | default: a.description | split: "\n" %}
+<div class="ann-info">
+<div class="ann-k">{{ a.subcategory }}</div>
+<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<p class="ann-sum"><span class="zh"><span class="ln">{{ dl[0] }}</span><span class="ln">{{ dl[1] }}</span></span><span class="en"><span class="ln">{{ dle[0] }}</span><span class="ln">{{ dle[1] }}</span></span></p>
+</div>
+<div class="ann-side">{% if a.place %}<iframe class="ann-mini" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>{% endif %}</div>
+</li>
+{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
+</ul>
+{% if shown == 0 %}<p class="ann-empty"><span class="zh">目前暫無公告，歡迎追蹤 Instagram 掌握最新消息。</span><span class="en">No announcements at the moment. Follow us on Instagram for the latest news.</span></p>{% endif %}
+{% if items.size > 3 %}<button type="button" class="ann-more" data-open="annm-c"><span class="zh">更多資訊 ›</span><span class="en">More ›</span></button>
+<div id="annm-c" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">課程資訊</span><span class="en">Courses</span></h3><ul class="ann-list">
+{% for a in items %}
+<li class="ann-card" data-open="ann-{{ a.slug }}">
+{% assign dl = a.description | split: "\n" %}{% assign dle = a.description_en | default: a.description | split: "\n" %}
+<div class="ann-info">
+<div class="ann-k">{{ a.subcategory }}</div>
+<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
+<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.start_time %} {{ a.start_time }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
+<p class="ann-sum"><span class="zh"><span class="ln">{{ dl[0] }}</span><span class="ln">{{ dl[1] }}</span></span><span class="en"><span class="ln">{{ dle[0] }}</span><span class="ln">{{ dle[1] }}</span></span></p>
+</div>
+<div class="ann-side">{% if a.place %}<iframe class="ann-mini" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>{% endif %}</div>
+</li>
+{% endfor %}
+</ul></div></div>{% endif %}
+</div></section>
+
+<section id="events" class="dc"><i class="dco lf2"></i><div class="w">
+<div class="kk rv"><span class="lat">06</span><span class="zh">活動</span><span class="en">EVENTS</span></div>
+<h2 class="g rv"><span class="zh">市集與品牌活動</span><span class="en">Markets and events</span></h2>
+<p class="rv"><span class="zh">芳巽堂參與的市集與品牌自辦活動資訊，歡迎點選項目查看詳細內容。更多近期活動公告與最新品牌動態，歡迎追蹤 Instagram，掌握第一手消息。</span><span class="en">Markets FangXun joins and events we host: tap an item for details. For upcoming announcements and the latest news, follow us on Instagram.</span></p>
+<h3 class="g evh rv"><span class="zh">現正進行活動</span><span class="en">Current events</span></h3>
+<div id="evup" class="rv">
+{% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign items = site.announcements | where: "category", "活動" | sort: "start" | reverse %}
 {% assign shown = 0 %}
 <ul class="ann-list">
@@ -360,41 +404,6 @@ footer .zb{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.3em;padding-l
 </li>
 {% endfor %}
 </ul></div></div>{% endif %}
-{% if items.size > 3 %}<button type="button" class="ann-more" data-open="annm-c"><span class="zh">更多資訊 ›</span><span class="en">More ›</span></button>
-<div id="annm-c" class="annm" hidden><div class="annm-s"><button type="button" class="annm-x" data-close aria-label="Close">×</button><h3 class="jmt g"><span class="zh">課程資訊</span><span class="en">Courses</span></h3><ul class="ann-list">
-{% for a in items %}
-<li class="ann-i">
-<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
-<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
-{% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
-</li>
-{% endfor %}
-</ul></div></div>{% endif %}
-</div></section>
-
-<section id="events" class="dc"><i class="dco lf2"></i><div class="w">
-<div class="kk rv"><span class="lat">06</span><span class="zh">活動</span><span class="en">EVENTS</span></div>
-<h2 class="g rv"><span class="zh">市集與品牌活動</span><span class="en">Markets and events</span></h2>
-<p class="rv"><span class="zh">芳巽堂參與的市集與品牌自辦活動資訊，歡迎點選項目查看詳細內容。更多近期活動公告與最新品牌動態，歡迎追蹤 Instagram，掌握第一手消息。</span><span class="en">Markets FangXun joins and events we host: tap an item for details. For upcoming announcements and the latest news, follow us on Instagram.</span></p>
-<h3 class="g evh rv"><span class="zh">現正進行活動</span><span class="en">Current events</span></h3>
-<div id="evup" class="rv">
-{% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign items = site.announcements | where: "category", "活動" | sort: "start" | reverse %}
-{% assign shown = 0 %}
-<ul class="ann-list">
-{% for a in items %}{% assign endd = a.end | default: a.start | date: "%Y-%m-%d" %}{% if shown < 3 and endd >= today %}
-<li class="ann-i">
-<div class="ann-t"><span class="zh">{{ a.title }}</span><span class="en">{{ a.title_en | default: a.title }}</span></div>
-<div class="ann-m">{{ a.start | date: "%Y.%m.%d" }}{% if a.end %} – {{ a.end | date: "%Y.%m.%d" }}{% endif %}{% if a.place %}　{{ a.place }}{% endif %}</div>
-<p class="ann-d"><span class="zh">{{ a.description }}</span><span class="en">{{ a.description_en | default: a.description }}</span></p>
-{% if a.place %}<iframe class="ann-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ a.place | url_encode }}&amp;output=embed" title="{{ a.place }}"></iframe>
-<a class="ann-go" href="https://www.google.com/maps/search/?api=1&amp;query={{ a.place | url_encode }}" target="_blank" rel="noopener">在 Google 地圖開啟</a>{% endif %}
-{% if a.link %}<a class="ann-go" href="{{ a.link }}" target="_blank" rel="noopener">詳情</a>{% endif %}
-</li>
-{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
-</ul>
-{% if shown == 0 %}<p class="ann-empty"><span class="zh">目前暫無公告，歡迎追蹤 Instagram 掌握最新消息。</span><span class="en">No announcements at the moment. Follow us on Instagram for the latest news.</span></p>{% endif %}
 </div>
 
 </div></section>
